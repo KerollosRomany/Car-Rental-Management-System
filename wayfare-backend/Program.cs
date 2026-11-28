@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using wayfare_backend;
 using wayfare_backend.Extensions;
 using wayfare_backend.Models;
+using wayfare_backend.Repositories;
+using wayfare_backend.Repositories.Interfaces;
 using wayfare_backend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,7 +30,7 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
             "http://localhost:5500",
-            "http://127.0.0.1:5500",
+            "http://127.0.0.1:3501",
              "http://localhost:5290"
         )
         .AllowAnyHeader()
@@ -61,8 +63,8 @@ builder.Services.AddSingleton<IAmazonS3>(sp =>
 });
 
 builder.Services.AddScoped<IRentalRulesService, RentalRulesService>();
-
-builder.Services.AddScoped<IRentalRulesService, RentalRulesService>();
+builder.Services.AddScoped<IAdminCustomerRepository, AdminCustomerRepository>();
+builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
 var app = builder.Build();
 

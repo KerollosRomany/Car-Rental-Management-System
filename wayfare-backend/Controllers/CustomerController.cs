@@ -151,9 +151,6 @@ namespace wayfare_backend.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            if (request.LicenseExpiry.Date <= DateTime.UtcNow.Date)
-                return BadRequest(new { Message = "License expiry date must be in the future." });
-
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (userId == null)
                 return Unauthorized(new { message = "User not found or token is invalid." });
@@ -175,7 +172,7 @@ namespace wayfare_backend.Controllers
             }
 
             customer.LicenseExp = request.LicenseExpiry;
-            customer.LicenseState = UserLicense.Pending;
+            customer.LicenseState = (request.LicenseExpiry >= DateTime.Now ? UserLicense.Pending : UserLicense.Expired);
 
             _context.Customers.Update(customer);
             await _context.SaveChangesAsync(); 
