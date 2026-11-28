@@ -19,8 +19,8 @@ App.ready(async () => {
     const fees = payments.filter((p) => p.status === "partial");
     const sum = (list, key) => list.reduce((s, p) => s + p[key], 0);
     const tiles = [
-      ["money", "Paid in, last 30 days", fmt.money(sum(recent, "paid")), fmt.plural(recent.length, "payment")],
-      ["arrow-counter-clockwise", "Refunded, last 30 days", fmt.money(sum(refunds, "refunded")), refunds.length ? fmt.plural(refunds.length, "refund") : "No refunds"],
+      ["money", "Paid", fmt.money(sum(recent, "paid")), fmt.plural(recent.length, "payment")],
+      ["arrow-counter-clockwise", "Refunded", fmt.money(sum(refunds, "refunded")), refunds.length ? fmt.plural(refunds.length, "refund") : "No refunds"],
       ["receipt", "Cancellation fees", fmt.money(sum(fees, "kept")), "10% kept when a customer cancels after approval"],
     ];
     $("#stats").innerHTML = tiles

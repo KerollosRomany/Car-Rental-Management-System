@@ -407,24 +407,24 @@
 
         /* ----- Customers ----- */
 
-        // GET /api/admin/customers   (staff only)
+        // GET /api/AdminCustomer/customers   (staff only)
         async getCustomers() {
-            await wait();
-            return DB.customers.map((c) => ({
-                ...copy(c),
-                rentalCount: DB.rentals.filter((r) => r.customerId === c.id && ["approved", "active", "completed"].includes(r.status)).length,
-            }));
+            const list = await request("GET", "/api/AdminCustomer/customers", { auth: true });
+            return Array.isArray(list) ? list : [];
         },
 
+        // GET /api/admin/customers/:id   (staff only)
+        async getCustomerDetails(id) {
+            return await request("GET", `/api/AdminCustomer/customer/${id}`, { auth: true });
+        },
         // PUT /api/admin/customers/:id/license   body: { verified }
         // Customers are never added by staff: they appear when they register.
         async setLicenseVerified(id, verified) {
-            await wait();
-            const c = findCustomer(id);
-            c.licenseVerified = Boolean(verified);
-            return copy(c);
+            return await request("PUT", `/api/AdminCustomer/customer/${id}/license`, {
+                json: { verified: Boolean(verified) },
+                auth: true,
+            });
         },
-
         /* ----- Sign in and register (real backend) ----- */
 
         session: Session,
@@ -518,22 +518,10 @@
         // GET /api/admin/payments   (staff only)
         // One row per rental: what was paid and what was refunded. The server records
         // both on its own, so there is nothing to enter by hand.
+
         async getPayments() {
-            await wait();
-            return DB.rentals
-                .filter((r) => r.paidAmount > 0)
-                .map((r) => ({
-                    rentalId: r.id,
-                    rentalStatus: r.status,
-                    paidAt: r.paidAt,
-                    paid: r.paidAmount,
-                    refunded: r.refundedAmount,
-                    kept: round2(r.paidAmount - r.refundedAmount),
-                    status: paymentState(r), // paid | partial | refunded
-                    customer: copy(findCustomer(r.customerId)),
-                    car: copy(findCar(r.carId)),
-                }))
-                .sort((a, b) => (a.paidAt < b.paidAt ? 1 : -1));
+            const list = await request("GET", "/api/Payment/payments", { auth: true });
+            return Array.isArray(list) ? list : [];
         },
 
         /* ----- Dashboard ----- */

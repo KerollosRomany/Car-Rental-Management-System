@@ -77,7 +77,7 @@ namespace wayfare_backend.Controllers
                 {
                     UserId = user.Id,
                     LicenseExp = request.LicenseExpiry,
-                    LicenseState = UserLicense.Pending, 
+                    LicenseState = request.LicenseExpiry >= DateTime.UtcNow ? UserLicense.Pending : UserLicense.Expired, 
                     LicenseImageUrl = licenseImageUrl
                 };
 
