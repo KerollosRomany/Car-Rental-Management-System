@@ -91,7 +91,16 @@ namespace wayfare_backend.Services
             if (string.IsNullOrWhiteSpace(imageUrl))
                 return;
 
-            string objectKey = imageUrl.TrimStart('/');
+            string objectKey = imageUrl;
+
+            // Strip the public base URL if a full URL was stored in the DB
+            if (!string.IsNullOrWhiteSpace(_publicUrl) &&
+                objectKey.StartsWith(_publicUrl, StringComparison.OrdinalIgnoreCase))
+            {
+                objectKey = objectKey[_publicUrl.Length..];
+            }
+
+            objectKey = objectKey.TrimStart('/');
 
             var deleteRequest = new DeleteObjectRequest
             {
