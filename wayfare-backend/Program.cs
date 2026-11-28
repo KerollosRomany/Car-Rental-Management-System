@@ -63,6 +63,7 @@ builder.Services.AddSingleton<IAmazonS3>(sp =>
 });
 
 builder.Services.AddScoped<IRentalRulesService, RentalRulesService>();
+builder.Services.AddScoped<IAdminCarService, AdminCarService>();
 builder.Services.AddScoped<IAdminCustomerRepository, AdminCustomerRepository>();
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
