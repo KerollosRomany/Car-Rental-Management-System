@@ -13,16 +13,18 @@ namespace wayfare_backend.Controllers
 {
     [ApiController]
     [Authorize(Roles = "Customer")]
-    [Route("api/[controller]")]
-    public class RentalRequestController : ControllerBase
+    [Route("api/rentalrequest")]
+    public class RentalController : ControllerBase
     {
         private readonly AppDbContext _context;
         private readonly IRentalRulesService _rentalRulesService;
+        private readonly ICustomerRentalService _rentalService;
 
-        public RentalRequestController(AppDbContext context, IRentalRulesService rentalRulesService)
+        public RentalController(AppDbContext context, IRentalRulesService rentalRulesService, ICustomerRentalService rentalService)
         {
             _context = context;
             _rentalRulesService = rentalRulesService;
+            _rentalService = rentalService;
         }
 
         [HttpPost]
@@ -33,6 +35,16 @@ namespace wayfare_backend.Controllers
             {
                 return BadRequest(new { message = "Return date must be after pick-up date." });
             }
+
+            if (dto.PickupDate.Date < DateTime.UtcNow.Date)
+                return BadRequest(new { message = "Pick-up date cannot be in the past." });
+
+            var customer = await GetCurrentCustomerAsync();
+            if (customer == null)
+                return Forbid();
+
+            if (customer.LicenseExp.Date < dto.ReturnDate.Date)
+                return BadRequest(new { message = "Your license must be valid until the return date." });
 
             var car = await _context.Cars
                 .Include(c => c.Branch)
@@ -69,12 +81,6 @@ namespace wayfare_backend.Controllers
                 return BadRequest(new { message = "Assigned branch for this car was not found." });
             }
 
-            var customerId = await ResolveCustomerIdAsync();
-            if (customerId == null)
-            {
-                return BadRequest(new { message = "No customer profile found for this request." });
-            }
-
             var totalAmount = _rentalRulesService.CalculateTotalAmount(
                 car.DailyRate,
                 dto.PickupDate,
@@ -83,7 +89,7 @@ namespace wayfare_backend.Controllers
             var rental = new Rental
             {
                 CarId = car.Id,
-                CustomerId = customerId.Value,
+                CustomerId = customer.Id,              
                 BranchId = car.BranchId,
                 StartDate = dto.PickupDate.Date,
                 EndDate = dto.ReturnDate.Date,
@@ -107,11 +113,15 @@ namespace wayfare_backend.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<RentalRequestResponseDto>> GetRentalRequestById(int id)
         {
+            var customer = await GetCurrentCustomerAsync();
+            if (customer == null)
+                return Forbid();
+
             var rental = await _context.Rentals
                 .AsNoTracking()
                 .Include(r => r.Car)
                 .Include(r => r.Branch)
-                .FirstOrDefaultAsync(r => r.Id == id);
+                .FirstOrDefaultAsync(r => r.Id == id && r.CustomerId == customer.Id);
 
             if (rental == null)
                 return NotFound();
@@ -119,23 +129,46 @@ namespace wayfare_backend.Controllers
             return Ok(rental.ToRequestResponseDto(_rentalRulesService));
         }
 
-        private async Task<int?> ResolveCustomerIdAsync()
+        private async Task<Customer?> GetCurrentCustomerAsync()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!string.IsNullOrWhiteSpace(userId))
-            {
-                var customer = await _context.Customers
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(c => c.UserId == userId);
-                if (customer != null)
-                    return customer.Id;
-            }
+            if (string.IsNullOrWhiteSpace(userId))
+                return null;
 
-            var firstCustomer = await _context.Customers
+            return await _context.Customers
                 .AsNoTracking()
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(c => c.UserId == userId);
+        }
 
-            return firstCustomer?.Id;
+        // GET /api/customer/rentals
+        [HttpGet("/api/customer/rentals")]
+        public async Task<ActionResult<IReadOnlyList<RentalRequestResponseDto>>> ListMyRentals()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Unauthorized();
+
+            var rentals = await _rentalService.ListMyRentalsAsync(userId);
+            return Ok(rentals);
+        }
+
+        // PUT /api/customer/refuserental/{id}
+        [HttpPut("/api/customer/refuserental/{id:int}")]
+        public async Task<ActionResult<RentalRequestResponseDto>> RefuseRental(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Unauthorized();
+
+            var result = await _rentalService.RefuseRentalAsync(userId, id);
+
+            if (result.ErrorType == ServiceErrorType.NotFound)
+                return NotFound(new { message = result.Message });
+
+            if (!result.Succeeded)
+                return Conflict(new { message = result.Message });
+
+            return Ok(result.Data);
         }
     }
 }

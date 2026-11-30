@@ -444,6 +444,38 @@
             };
         },
 
+        async getRentals({ customerId, status } = {}) {
+            // Staff pages have no endpoint yet, so they keep the sample data
+            if (isAdminPage()) {
+                await wait();
+                let list = DB.rentals.slice();
+                if (customerId) list = list.filter((r) => r.customerId === customerId);
+                if (status) list = list.filter((r) => (Array.isArray(status) ? status.includes(r.status) : r.status === status));
+                return list.map(withRelations);
+            }
+
+            // My rentals: real data. The token tells the server who the customer is.
+            const rows = await request("GET", "/api/customer/rentals");
+            const rentals = await Promise.all(rows.map(async(r) => ({
+                id: r.reference,
+                pickupDate: r.startDate,
+                returnDate: r.endDate,
+                days: r.days,
+                total: r.totalAmount,
+                paidAmount: r.paidAmount,
+                refundedAmount: r.refundedAmount,
+                paymentStatus: paymentState(r),
+                status: r.status,
+                createdAt: r.createdAt,
+                paidAt: r.createdAt,
+                reason: r.rejectionReason,
+                pickupLocation: r.branchName,
+                car: await Api.getCar(r.carId), // photo, type and daily rate
+            })));
+            DB.locations = rentals.map((r) => ({ id: r.pickupLocation, name: r.pickupLocation }));
+            return rentals;
+        },
+
         // Shown in the cancel dialog before the customer confirms.
         cancelQuote,
 
@@ -451,13 +483,9 @@
         // approved: PUT /api/customer/refuserental/:id   (10% kept, 90% refunded)
         // Customers can only cancel their own rentals.
         async cancelRental(id) {
-            await wait(350);
-            const r = findRental(id);
-            if (!r || !["pending", "approved"].includes(r.status)) throw new Error("This rental can no longer be cancelled.");
-            const { refund } = cancelQuote(r);
-            r.status = r.status === "approved" ? "refused" : "cancelled";
-            r.refundedAmount = refund;
-            return withRelations(r);
+            const rentalId = Number(String(id).replace(/\D/g, "")); // "RNT-00005" -> 5
+            // Approved bookings only: the server keeps 10% and refunds 90%
+            return await request("PUT", `/api/customer/refuserental/${rentalId}`);
         },
 
         // GET /api/AdminRental?status=pending (staff)
