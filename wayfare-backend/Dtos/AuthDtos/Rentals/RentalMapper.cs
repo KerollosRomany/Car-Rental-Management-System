@@ -25,7 +25,9 @@ namespace wayfare_backend.DTOs.Rentals
                 TotalAmount: rental.TotalAmount,
                 PaidAmount: rental.PaidAmount,
                 RefundedAmount: rental.RefundedAmount,
-                Status: rental.RentalStatus.ToString().ToLowerInvariant()
+                Status: rental.RentalStatus.ToString().ToLowerInvariant(),
+                CreatedAt: rental.CreatedAtDate.ToString("yyyy-MM-dd"),
+                RejectionReason: rental.RejectionReason
             );
         }
     }

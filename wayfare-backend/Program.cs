@@ -29,9 +29,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontend", policy =>
     {
         policy.WithOrigins(
-            "http://localhost:5500",
-            "http://127.0.0.1:3501",
-             "http://localhost:5290"
+            "http://localhost:3501",
+            "http://127.0.0.1:3501"
         )
         .AllowAnyHeader()
         .AllowAnyMethod();
@@ -66,6 +65,7 @@ builder.Services.AddScoped<IRentalRulesService, RentalRulesService>();
 builder.Services.AddScoped<IAdminCarService, AdminCarService>();
 builder.Services.AddScoped<IAdminCustomerRepository, AdminCustomerRepository>();
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+builder.Services.AddScoped<ICustomerRentalService, CustomerRentalService>();
 
 var app = builder.Build();
 

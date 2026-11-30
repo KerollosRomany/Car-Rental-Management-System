@@ -1,76 +1,76 @@
 /* My rentals: summary, current rental, tabbed history, details drawer. */
-App.ready(async () => {
-  const { $, icon, fmt, esc } = App;
-  const me = DB.me;
+App.ready(async() => {
+            const { $, icon, fmt, esc } = App;
+            const me = DB.me;
 
-  $("#greeting").textContent = `Hi, ${me.name.split(" ")[0]}`;
+            $("#greeting").textContent = `Hi, ${me.name.split(" ")[0]}`;
 
-  const TABS = [
-    { key: "all", label: "All", match: () => true },
-    { key: "pending", label: "Pending", match: (r) => r.status === "pending" },
-    { key: "upcoming", label: "Upcoming", match: (r) => r.status === "approved" },
-    { key: "active", label: "Active", match: (r) => r.status === "active" },
-    { key: "past", label: "Past", match: (r) => r.status === "completed" },
-    { key: "closed", label: "Closed", match: (r) => ["rejected", "cancelled", "refused"].includes(r.status) },
-  ];
-  const EMPTY = {
-    all: ["You have no rentals yet", "Pick a car and your dates to send your first request.", { label: "Browse cars", href: "cars.html" }],
-    pending: ["No requests waiting", "Requests you send show up here until our team confirms them."],
-    upcoming: ["No upcoming trips", "Confirmed rentals that have not started yet appear here."],
-    active: ["No car with you right now", "Your current rental will be listed here once you collect the keys."],
-    past: ["No past rentals", "Finished rentals are kept here so you can rent the same car again."],
-    closed: ["Nothing here", "Rejected and cancelled requests are listed here."],
-  };
+            const TABS = [
+                { key: "all", label: "All", match: () => true },
+                { key: "pending", label: "Pending", match: (r) => r.status === "pending" },
+                { key: "upcoming", label: "Upcoming", match: (r) => r.status === "approved" },
+                { key: "active", label: "Active", match: (r) => r.status === "active" },
+                { key: "past", label: "Past", match: (r) => r.status === "completed" },
+                { key: "closed", label: "Closed", match: (r) => ["rejected", "cancelled", "refused"].includes(r.status) },
+            ];
+            const EMPTY = {
+                all: ["You have no rentals yet", "Pick a car and your dates to send your first request.", { label: "Browse cars", href: "cars.html" }],
+                pending: ["No requests waiting", "Requests you send show up here until our team confirms them."],
+                upcoming: ["No upcoming trips", "Confirmed rentals that have not started yet appear here."],
+                active: ["No car with you right now", "Your current rental will be listed here once you collect the keys."],
+                past: ["No past rentals", "Finished rentals are kept here so you can rent the same car again."],
+                closed: ["Nothing here", "Rejected and cancelled requests are listed here."],
+            };
 
-  const order = { active: 0, pending: 1, approved: 2, completed: 3, rejected: 4, cancelled: 5, refused: 6 };
-  let rentals = [];
-  let tab = "all";
+            const order = { active: 0, pending: 1, approved: 2, completed: 3, rejected: 4, cancelled: 5, refused: 6 };
+            let rentals = [];
+            let tab = "all";
 
-  async function load() {
-    rentals = await Api.getRentals({ customerId: me.id });
-    rentals.sort((a, b) => order[a.status] - order[b.status] || (a.status === "completed" ? (a.pickupDate < b.pickupDate ? 1 : -1) : a.pickupDate < b.pickupDate ? -1 : 1));
-    renderAll();
-  }
+            async function load() {
+                rentals = await Api.getRentals({ customerId: me.id });
+                rentals.sort((a, b) => order[a.status] - order[b.status] || (a.status === "completed" ? (a.pickupDate < b.pickupDate ? 1 : -1) : a.pickupDate < b.pickupDate ? -1 : 1));
+                renderAll();
+            }
 
-  /* ---------- Summary ---------- */
-  function renderStats() {
-    const by = (s) => rentals.filter((r) => r.status === s);
-    const active = by("active");
-    const upcoming = by("approved").sort((a, b) => (a.pickupDate < b.pickupDate ? -1 : 1));
-    const done = by("completed");
-    const spent = done.reduce((sum, r) => sum + r.total, 0);
-    const items = [
-      ["key", "Active now", active.length, active.length ? `Return ${fmt.relative(active[0].returnDate)}` : "No car out right now"],
-      ["hourglass", "Awaiting approval", by("pending").length, by("pending").length ? "Waiting for our team" : "Nothing pending"],
-      ["calendar-check", "Upcoming trips", upcoming.length, upcoming.length ? `Next pick-up ${fmt.short(upcoming[0].pickupDate)}` : "No trips booked"],
-      ["flag-checkered", "Completed", done.length, done.length ? `${fmt.money(spent)} spent in total` : "Your history starts here"],
-    ];
-    $("#stats").innerHTML = items
-      .map(
-        ([ic, label, value, sub]) => `
+            /* ---------- Summary ---------- */
+            function renderStats() {
+                const by = (s) => rentals.filter((r) => r.status === s);
+                const active = by("active");
+                const upcoming = by("approved").sort((a, b) => (a.pickupDate < b.pickupDate ? -1 : 1));
+                const done = by("completed");
+                const spent = done.reduce((sum, r) => sum + r.total, 0);
+                const items = [
+                    ["key", "Active now", active.length, active.length ? `Return ${fmt.relative(active[0].returnDate)}` : "No car out right now"],
+                    ["hourglass", "Awaiting approval", by("pending").length, by("pending").length ? "Waiting for our team" : "Nothing pending"],
+                    ["calendar-check", "Upcoming trips", upcoming.length, upcoming.length ? `Next pick-up ${fmt.short(upcoming[0].pickupDate)}` : "No trips booked"],
+                    ["flag-checkered", "Completed", done.length, done.length ? `${fmt.money(spent)} spent in total` : "Your history starts here"],
+                ];
+                $("#stats").innerHTML = items
+                    .map(
+                        ([ic, label, value, sub]) => `
         <div class="card stat">
           <div class="stat-label">${icon(ic)}${label}</div>
           <div class="stat-value num">${value}</div>
           <div class="stat-sub">${esc(sub)}</div>
         </div>`
-      )
-      .join("");
-  }
+                    )
+                    .join("");
+            }
 
-  /* ---------- Current rental ---------- */
-  function renderCurrent() {
-    const box = $("#current");
-    const r = rentals.find((x) => x.status === "active");
-    if (!r) {
-      box.hidden = true;
-      return;
-    }
-    const total = Math.max(1, r.days);
-    const used = Math.min(total, Math.max(0, Math.round((fmt.parse(DB.today) - fmt.parse(r.pickedUpAt || r.pickupDate)) / 86400000)));
-    const left = Math.round((fmt.parse(r.returnDate) - fmt.parse(DB.today)) / 86400000);
-    const loc = (DB.locations.find((l) => l.id === r.pickupLocation) || {}).name || "";
-    box.hidden = false;
-    box.innerHTML = `
+            /* ---------- Current rental ---------- */
+            function renderCurrent() {
+                const box = $("#current");
+                const r = rentals.find((x) => x.status === "active");
+                if (!r) {
+                    box.hidden = true;
+                    return;
+                }
+                const total = Math.max(1, r.days);
+                const used = Math.min(total, Math.max(0, Math.round((fmt.parse(DB.today) - fmt.parse(r.pickedUpAt || r.pickupDate)) / 86400000)));
+                const left = Math.round((fmt.parse(r.returnDate) - fmt.parse(DB.today)) / 86400000);
+                const loc = (DB.locations.find((l) => l.id === r.pickupLocation) || {}).name || "";
+                box.hidden = false;
+                box.innerHTML = `
       <article class="current-rental">
         <div class="cr-info">
           <span class="status status--live" style="justify-self:start">With you now</span>
@@ -163,8 +163,12 @@ App.ready(async () => {
             danger: true,
           });
           if (!ok) return;
-          await Api.cancelRental(r.id);
-          close();
+          try {
+            await Api.cancelRental(r.id);
+          } catch (err) {
+            App.toast(err.message, { error: true });
+            return;
+          }          close();
           App.toast(quote.lateCancel ? `Booking cancelled. ${fmt.money2(quote.refund)} is on its way back.` : "Request cancelled. You get the full amount back.");
           load();
         },
