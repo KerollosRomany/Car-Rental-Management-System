@@ -6,7 +6,7 @@ App.ready(async () => {
     { key: "requests", label: "Requests", match: (r) => r.status === "pending" },
     { key: "approved", label: "Approved", match: (r) => r.status === "approved" },
     { key: "active", label: "Active", match: (r) => r.status === "active" },
-    { key: "history", label: "History", match: (r) => ["completed", "rejected", "cancelled"].includes(r.status) },
+    { key: "history", label: "History", match: (r) => ["completed", "rejected", "cancelled", "refused"].includes(r.status) },
   ];
   const EMPTY = {
     requests: ["No requests waiting", "New requests from customers appear here for you to approve or reject."],
@@ -22,7 +22,7 @@ App.ready(async () => {
   $("#rentals-table").innerHTML = `<div style="padding:24px" class="stack"><div class="skeleton" style="height:48px"></div><div class="skeleton" style="height:48px"></div></div>`;
 
   async function load() {
-    rentals = await Api.getRentals({});
+    rentals = await Api.getAdminRental({});
     if (!TABS.some((t) => t.key === tab)) tab = rentals.some(TABS[0].match) ? "requests" : "active";
     renderTabs();
     renderTable();
@@ -84,17 +84,21 @@ App.ready(async () => {
 
   /* ---------- Run an action, then refresh ---------- */
   async function run(key, r, btn) {
-    if (key === "view") return openDrawer(r);
-    if (btn && key === "approve") App.setLoading(btn, true);
-    const changed = await AdminActions[key](r);
-    if (changed) {
-      // Follow the rental to its next stage so the row does not just vanish.
-      const next = { approve: "approved", reject: "history", pickup: "active", returnCar: "history" }[key];
-      if (next) tab = next;
-      await load();
-    } else if (btn) {
-      App.setLoading(btn, false);
-    }
+      if (key === "view") return openDrawer(r);
+      if (btn && key === "approve") App.setLoading(btn, true);
+      try {
+          const changed = await AdminActions[key](r);
+          if (changed) {
+              const next = { approve: "approved", reject: "history", pickup: "active", returnCar: "history" }[key];
+              if (next) tab = next;
+              await load();
+          } else if (btn) {
+              App.setLoading(btn, false);
+          }
+      } catch (err) {
+          if (btn) App.setLoading(btn, false);
+          App.toast((err && err.message) || "Action failed.", { error: true });
+      }
   }
 
   $("#tabs").addEventListener("click", (e) => {

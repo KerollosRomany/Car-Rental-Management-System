@@ -74,7 +74,7 @@
       const m = { top: 22, right: 8, bottom: 30, left: 34 };
       const pw = W - m.left - m.right;
       const ph = H - m.top - m.bottom;
-      const max = niceMax(Math.max(...values));
+      const max = niceMax(Math.max(...values, 1));
       const ticks = [0, 1, 2, 3, 4].map((i) => Math.round((max / 4) * i));
       const y = (v) => m.top + ph - (v / max) * ph;
       const band = pw / values.length;

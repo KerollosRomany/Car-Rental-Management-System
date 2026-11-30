@@ -465,7 +465,7 @@
         <div class="side-label">Fleet</div>
         ${link("admin/cars.html", "cars", "car-profile", "Cars")}
         <div class="side-label">Operations</div>
-        ${link("admin/rentals.html", "rentals", "key", "Rentals", pending)}
+        ${link("admin/rentals.html", "rentals", "key", "Rentals", 0)}
         ${link("admin/payments.html", "payments", "receipt", "Payments")}
         <div class="side-label">People</div>
         ${link("admin/customers.html", "customers", "users-three", "Customers")}

@@ -197,7 +197,50 @@
             imageList,
         };
     }
+    function normalizeAdminRental(r) {
+        if (!r) return null;
+        const paid = Number(r.paidAmount || 0);
+        const refunded = Number(r.refundedAmount || 0);
+        const car = r.car || {};
+        const cust = r.customer || {};
 
+        return {
+            id: r.reference || `R-${r.id}`, // Display reference ("R-5") used by table & drawer
+            rentalId: r.id,                  // Numeric DB primary key used in API URLs
+            status: String(r.status || "").toLowerCase(),
+            createdAt: dateOnly(r.createdAt),
+            pickupDate: dateOnly(r.startDate),
+            returnDate: dateOnly(r.endDate),
+            days: r.days || 1,
+            total: Number(r.totalAmount || 0),
+            paidAmount: paid,
+            refundedAmount: refunded,
+            paidAt: dateOnly(r.createdAt),
+            paymentStatus: !refunded ? "paid" : refunded >= paid ? "refunded" : "partial",
+            pickupLocation: r.pickupLocation || "",
+            reason: r.rejectionReason || "",
+            car: {
+                id: car.id,
+                brand: car.brand || "",
+                model: car.model || "",
+                year: car.year || "",
+                category: normalizeCategory(car.category),
+                transmission: capitalize(car.transmission),
+                plate: car.plateNumber || "",
+                dailyRate: Number(car.dailyRate || 0),
+                images: car.imageUrl ? [car.imageUrl] : [],
+            },
+            customer: {
+                id: cust.id,
+                name: cust.name || "",
+                email: cust.email || "",
+                phone: cust.phone || "",
+                licenseExpiry: dateOnly(cust.licenseExpiry),
+                licenseVerified: Boolean(cust.licenseVerified),
+                licensePhoto: cust.licensePhoto || "",
+            },
+        };
+    }
     // The car form -> multipart fields with the names of AddCarRequestDto / EditCarRequestDto.
     function carFormData(data) {
         const fd = new FormData();
@@ -360,7 +403,22 @@
         },
 
         /* ----- Rentals ----- */
-
+        // GET /api/AdminRental?status=pending (staff)
+        async getRentals({ customerId, status } = {}) {
+            if (isAdminPage()) {
+                const qs = status && !Array.isArray(status) ? `?status=${encodeURIComponent(status)}` : "";
+                const list = await request("GET", `/api/AdminRental${qs}`, { auth: true });
+                const normalized = Array.isArray(list) ? list.map(normalizeAdminRental) : [];
+                // Keep DB.rentals synced so the sidebar pending badge stays accurate
+                if (!status) DB.rentals = normalized;
+                return Array.isArray(status) ? normalized.filter((r) => status.includes(r.status)) : normalized;
+            }
+        },
+                async cancelRental(id) {
+            const rentalId = Number(String(id).replace(/\D/g, "")); // "RNT-00005" -> 5
+            // Approved bookings only: the server keeps 10% and refunds 90%
+            return await request("PUT", `/api/customer/refuserental/${rentalId}`);
+        },
         // POST /api/rentalrequests   body: { carId, pickupDate, returnDate, branchId }
         async createRental(input) {
             const carId = input.carId;
@@ -402,15 +460,6 @@
         },
 
         async getRentals({ customerId, status } = {}) {
-            // Staff pages have no endpoint yet, so they keep the sample data
-            if (isAdminPage()) {
-                await wait();
-                let list = DB.rentals.slice();
-                if (customerId) list = list.filter((r) => r.customerId === customerId);
-                if (status) list = list.filter((r) => (Array.isArray(status) ? status.includes(r.status) : r.status === status));
-                return list.map(withRelations);
-            }
-
             // My rentals: real data. The token tells the server who the customer is.
             const rows = await request("GET", "/api/customer/rentals");
             const rentals = await Promise.all(rows.map(async(r) => ({
@@ -445,31 +494,46 @@
             return await request("PUT", `/api/customer/refuserental/${rentalId}`);
         },
 
-        // Staff actions, one endpoint each:
-        // PUT /api/admin/approve/:id
-        // PUT /api/admin/reject/:id          body: { reason }
-        // PUT /api/admin/handoverkeys/:id
-        // PUT /api/admin/return/:id          body: { returnedAt, notes }
+        // GET /api/AdminRental?status=pending (staff)
+        async getAdminRental({ customerId, status } = {}) {
+            if (isAdminPage()) {
+                const qs = status && !Array.isArray(status) ? `?status=${encodeURIComponent(status)}` : "";
+                const list = await request("GET", `/api/AdminRental${qs}`, { auth: true });
+                const normalized = Array.isArray(list) ? list.map(normalizeAdminRental) : [];
+                // Keep DB.rentals synced so the sidebar pending badge stays accurate
+                if (!status) DB.rentals = normalized;
+                return Array.isArray(status) ? normalized.filter((r) => status.includes(r.status)) : normalized;
+            }
+        },
+
+        // Staff actions:
+        // PUT /api/AdminRental/approve/:id
+        // PUT /api/AdminRental/reject/:id         body: { rejectNote }
+        // PUT /api/AdminRental/handoverkeys/:id
+        // PUT /api/AdminRental/return/:id
         async setRentalStatus(id, status, extra = {}) {
-            await wait(350);
-            const r = findRental(id);
-            if (!r) throw new Error("Rental not found.");
-            const car = findCar(r.carId);
-            r.status = status;
-            if (status === "active") {
-                r.pickedUpAt = DB.today;
-                car.status = "rented";
+            const numericId = typeof id === "number" ? id : parseInt(String(id).replace(/\D/g, ""), 10);
+            let updated;
+
+            if (status === "approved") {
+                updated = await request("PUT", `/api/AdminRental/approve/${numericId}`, { auth: true });
+            } else if (status === "rejected") {
+                updated = await request("PUT", `/api/AdminRental/reject/${numericId}`, {
+                    json: { rejectNote: extra.reason || "Request could not be accepted." },
+                    auth: true,
+                });
+            } else if (status === "active") {
+                updated = await request("PUT", `/api/AdminRental/handoverkeys/${numericId}`, { auth: true });
+            } else if (status === "completed") {
+                updated = await request("PUT", `/api/AdminRental/return/${numericId}`, { auth: true });
+            } else {
+                throw new Error(`Unsupported status transition: ${status}`);
             }
-            if (status === "completed") {
-                r.returnedAt = extra.returnedAt || DB.today;
-                if (extra.notes) r.notes = extra.notes;
-                car.status = "available";
-            }
-            if (status === "rejected") {
-                r.reason = extra.reason || "Request could not be accepted.";
-                r.refundedAmount = r.paidAmount;
-            }
-            return withRelations(r);
+
+            const normalized = normalizeAdminRental(updated);
+            const idx = DB.rentals.findIndex((x) => x.rentalId === numericId || x.id === normalized.id);
+            if (idx > -1) DB.rentals[idx] = normalized;
+            return normalized;
         },
 
         /* ----- Customers ----- */
@@ -593,29 +657,59 @@
 
         /* ----- Dashboard ----- */
 
-        // No endpoint of its own: the dashboard works these numbers out from the staff lists
-        // (cars, rentals, payments, customers). Replace the body with those four calls.
         async getDashboard() {
-            await wait(200);
+            const [cars, rentals, customers, payments] = await Promise.all([
+                this.getFleet(),
+                this.getAdminRental(),
+                this.getCustomers(),
+                this.getPayments(),
+            ]);
+
+            // 1. 30-day revenue from real payments
             const since = DB.helpers.day(-30);
-            const recent = DB.rentals.filter((r) => r.paidAt >= since && r.paidAmount - r.refundedAmount > 0);
-            const rentals = DB.rentals.map(withRelations);
+            const recentPayments = payments.filter((p) => {
+                const paidDate = dateOnly(p.paidAt || p.createdAt || p.date);
+                const net = Number(p.paidAmount || 0) - Number(p.refundedAmount || 0);
+                return (!paidDate || paidDate >= since) && net > 0;
+            });
+
+            // 2. Last 6 months rental starts (using current date)
+            const now = new Date();
+            const monthly = [-5, -4, -3, -2, -1, 0].map((offset) => {
+                const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+                const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+                const label = d.toLocaleString("en-US", { month: "short" });
+                const count = rentals.filter((r) => {
+                    const start = r.pickupDate || r.createdAt || "";
+                    return start.startsWith(ym) && !["rejected", "cancelled"].includes(r.status);
+                }).length;
+                return { label, rentals: count };
+            });
+
+            // 3. Fleet breakdown by category
+            const categoryNames = Array.from(new Set([...DB.categories, ...cars.map((c) => c.category).filter(Boolean)]));
+            const byCategory = categoryNames.map((name) => ({
+                name,
+                count: cars.filter((c) => c.category === name).length,
+            }));
+
             return {
                 cars: {
-                    total: DB.cars.length,
-                    available: DB.cars.filter((c) => c.status === "available").length,
-                    rented: DB.cars.filter((c) => c.status === "rented").length,
-                    maintenance: DB.cars.filter((c) => c.status === "maintenance").length,
+                    total: cars.length,
+                    available: cars.filter((c) => c.status === "available").length,
+                    rented: cars.filter((c) => c.status === "rented").length,
+                    maintenance: cars.filter((c) => c.status === "maintenance").length,
                 },
-                customers: DB.customers.length,
+                customers: customers.length,
                 pending: rentals.filter((r) => r.status === "pending"),
                 active: rentals.filter((r) => r.status === "active"),
-                revenue: { amount: round2(recent.reduce((sum, r) => sum + r.paidAmount - r.refundedAmount, 0)), count: recent.length, days: 30 },
-                monthly: copy(DB.monthly),
-                byCategory: DB.categories.map((name) => ({
-                    name,
-                    count: DB.cars.filter((c) => c.category === name).length,
-                })),
+                revenue: {
+                    amount: round2(recentPayments.reduce((sum, p) => sum + (Number(p.paidAmount || 0) - Number(p.refundedAmount || 0)), 0)),
+                    count: recentPayments.length,
+                    days: 30,
+                },
+                monthly,
+                byCategory,
             };
         },
 

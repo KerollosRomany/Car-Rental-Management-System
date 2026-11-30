@@ -87,18 +87,23 @@ App.ready(async () => {
             .join("")}
         </tbody>
       </table>`;
-    box.onclick = async (e) => {
-      const btn = e.target.closest("[data-act]");
-      if (!btn) return;
-      const r = list.find((x) => x.id === btn.closest("tr").dataset.id);
-      if (btn.dataset.act === "approve") {
-        App.setLoading(btn, true);
-        await AdminActions.approve(r);
-        load();
-      } else if (await AdminActions.reject(r)) {
-        load();
-      }
-    };
+      box.onclick = async (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const r = list.find((x) => x.id === btn.closest("tr").dataset.id);
+          try {
+              if (btn.dataset.act === "approve") {
+                  App.setLoading(btn, true);
+                  await AdminActions.approve(r);
+                  await load();
+              } else if (await AdminActions.reject(r)) {
+                  await load();
+              }
+          } catch (err) {
+              App.setLoading(btn, false);
+              App.toast((err && err.message) || "Action failed.", { error: true });
+          }
+      };
   }
 
   /* ---------- Due back ---------- */
@@ -123,12 +128,16 @@ App.ready(async () => {
         </div>`;
       })
       .join("");
-    box.onclick = async (e) => {
-      const btn = e.target.closest("[data-act]");
-      if (!btn) return;
-      const r = sorted.find((x) => x.id === btn.closest(".due-row").dataset.id);
-      if (await AdminActions.returnCar(r)) load();
-    };
+      box.onclick = async (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const r = sorted.find((x) => x.id === btn.closest(".due-row").dataset.id);
+          try {
+              if (await AdminActions.returnCar(r)) await load();
+          } catch (err) {
+              App.toast((err && err.message) || "Action failed.", { error: true });
+          }
+      };
   }
 
   await load();
