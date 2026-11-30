@@ -22,7 +22,7 @@ App.ready(async () => {
   $("#rentals-table").innerHTML = `<div style="padding:24px" class="stack"><div class="skeleton" style="height:48px"></div><div class="skeleton" style="height:48px"></div></div>`;
 
   async function load() {
-    rentals = await Api.getRentals({});
+    rentals = await Api.getAdminRental({});
     if (!TABS.some((t) => t.key === tab)) tab = rentals.some(TABS[0].match) ? "requests" : "active";
     renderTabs();
     renderTable();

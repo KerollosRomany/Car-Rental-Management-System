@@ -403,7 +403,22 @@
         },
 
         /* ----- Rentals ----- */
-
+        // GET /api/AdminRental?status=pending (staff)
+        async getRentals({ customerId, status } = {}) {
+            if (isAdminPage()) {
+                const qs = status && !Array.isArray(status) ? `?status=${encodeURIComponent(status)}` : "";
+                const list = await request("GET", `/api/AdminRental${qs}`, { auth: true });
+                const normalized = Array.isArray(list) ? list.map(normalizeAdminRental) : [];
+                // Keep DB.rentals synced so the sidebar pending badge stays accurate
+                if (!status) DB.rentals = normalized;
+                return Array.isArray(status) ? normalized.filter((r) => status.includes(r.status)) : normalized;
+            }
+        },
+                async cancelRental(id) {
+            const rentalId = Number(String(id).replace(/\D/g, "")); // "RNT-00005" -> 5
+            // Approved bookings only: the server keeps 10% and refunds 90%
+            return await request("PUT", `/api/customer/refuserental/${rentalId}`);
+        },
         // POST /api/rentalrequests   body: { carId, pickupDate, returnDate, branchId }
         async createRental(input) {
             const carId = input.carId;
@@ -445,15 +460,6 @@
         },
 
         async getRentals({ customerId, status } = {}) {
-            // Staff pages have no endpoint yet, so they keep the sample data
-            if (isAdminPage()) {
-                await wait();
-                let list = DB.rentals.slice();
-                if (customerId) list = list.filter((r) => r.customerId === customerId);
-                if (status) list = list.filter((r) => (Array.isArray(status) ? status.includes(r.status) : r.status === status));
-                return list.map(withRelations);
-            }
-
             // My rentals: real data. The token tells the server who the customer is.
             const rows = await request("GET", "/api/customer/rentals");
             const rentals = await Promise.all(rows.map(async(r) => ({
@@ -489,7 +495,7 @@
         },
 
         // GET /api/AdminRental?status=pending (staff)
-        async getRentals({ customerId, status } = {}) {
+        async getAdminRental({ customerId, status } = {}) {
             if (isAdminPage()) {
                 const qs = status && !Array.isArray(status) ? `?status=${encodeURIComponent(status)}` : "";
                 const list = await request("GET", `/api/AdminRental${qs}`, { auth: true });
@@ -498,13 +504,6 @@
                 if (!status) DB.rentals = normalized;
                 return Array.isArray(status) ? normalized.filter((r) => status.includes(r.status)) : normalized;
             }
-
-            // Customer fallback until customer rentals endpoint is wired
-            await wait();
-            let list = DB.rentals.slice();
-            if (customerId) list = list.filter((r) => r.customerId === customerId);
-            if (status) list = list.filter((r) => (Array.isArray(status) ? status.includes(r.status) : r.status === status));
-            return list.map(withRelations);
         },
 
         // Staff actions:
@@ -661,7 +660,7 @@
         async getDashboard() {
             const [cars, rentals, customers, payments] = await Promise.all([
                 this.getFleet(),
-                this.getRentals({}), // Also updates DB.rentals so the sidebar badge stays accurate
+                this.getAdminRental(),
                 this.getCustomers(),
                 this.getPayments(),
             ]);
