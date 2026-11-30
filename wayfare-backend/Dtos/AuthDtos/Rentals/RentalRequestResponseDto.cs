@@ -16,6 +16,8 @@ namespace wayfare_backend.DTOs.Rentals
         decimal TotalAmount,
         decimal PaidAmount,
         decimal RefundedAmount,
-        string Status
+        string Status,
+        string CreatedAt,
+        string? RejectionReason
     );
 }
