@@ -23,10 +23,16 @@
         const first = (r) => r.customer.name.split(" ")[0];
         const carName = (r) => `${r.car.brand} ${r.car.model}`;
 
-        // Keep the sidebar count in step with the data.
         function refreshPendingBadge() {
             const n = DB.rentals.filter((r) => r.status === "pending").length;
-            const badge = $('.side-link[href$="rentals.html"] .count-badge');
+            const link = $('.side-link[href$="rentals.html"]');
+            if (!link) return;
+            let badge = $(".count-badge", link);
+            if (!badge && n > 0) {
+                badge = document.createElement("span");
+                badge.className = "count-badge";
+                link.appendChild(badge);
+            }
             if (badge) {
                 badge.textContent = n;
                 badge.hidden = n === 0;
@@ -102,47 +108,25 @@
                     return true;
                 },
 
-                returnCar(r) {
-                    return new Promise((resolve) => {
-                                const overdue = Math.round((fmt.parse(DB.today) - fmt.parse(r.returnDate)) / 86400000);
-                                const d = dialog(
-                                        "return-dialog",
-                                        `
-          <div class="dialog-head">
-            <div><h3>Record return</h3><p>${esc(carName(r))} from ${esc(r.customer.name)}. The car becomes available again.</p></div>
-            <button class="icon-btn" type="button" data-close aria-label="Close">${icon("x")}</button>
-          </div>
-          <div class="dialog-body stack" style="--stack-gap:18px">
-            ${overdue > 0 ? `<div class="notice is-warn">${icon("warning")}<div>This rental is ${fmt.plural(overdue, "day")} overdue. Write it in the notes.</div></div>` : ""}
-            <div class="form-grid">
-              <div class="field span-2">
-                <label class="label" for="rt-date">Returned on</label>
-                <input class="input" id="rt-date" type="date" value="${DB.today}" min="${r.pickedUpAt || r.pickupDate}" max="${DB.today}">
-              </div>
-              <div class="field span-2">
-                <label class="label" for="rt-notes">Notes <span class="muted">(optional)</span></label>
-                <textarea class="textarea" id="rt-notes" rows="3" placeholder="Condition, fuel level, anything to fix before the next rental."></textarea>
-              </div>
-            </div>
-          </div>
-          <div class="dialog-foot">
-            <button class="btn btn-secondary" type="button" data-close>Cancel</button>
-            <button class="btn btn-primary" type="button" id="rt-confirm">Confirm return</button>
-          </div>`
-        );
-        let changed = false;
-        $("#rt-confirm", d).onclick = async (e) => {
-          const date = $("#rt-date", d).value || DB.today;
-          App.setLoading(e.currentTarget, true);
-          await Api.setRentalStatus(r.id, "completed", { returnedAt: date, notes: $("#rt-notes", d).value.trim() });
-          changed = true;
-          d.close();
-          App.toast(`Return recorded. ${carName(r)} is available again.`);
-        };
-        d.onclose = () => resolve(changed);
-        d.showModal();
-      });
-    },
+               async returnCar(r) {
+              const overdue = Math.round((fmt.parse(DB.today) - fmt.parse(r.returnDate)) / 86400000);
+              const details = overdue > 0
+                  ? `<div class="notice is-warn">${icon("warning")}<div>This rental is ${fmt.plural(overdue, "day")} overdue.</div></div>`
+                  : "";
+
+              const ok = await App.confirm({
+                  title: "Record return?",
+                  body: `Confirm that ${r.customer.name} has returned the ${carName(r)}. The car will become available again.`,
+                  details,
+                  confirmLabel: "Confirm return",
+                  cancelLabel: "Cancel",
+              });
+              if (!ok) return false;
+
+              await Api.setRentalStatus(r.rentalId || r.id, "completed");
+              App.toast(`Return recorded. ${carName(r)} is available again.`);
+              return true;
+          },
 
     /* Buttons for a row or drawer, by status. */
     buttons(r) {

@@ -92,7 +92,6 @@ namespace wayfare_backend.Controllers
                 RefundedAmount = 0m,
                 RentalStatus = RentalStatus.Pending
             };
-
             _context.Rentals.Add(rental);
             await _context.SaveChangesAsync();
 

@@ -258,8 +258,7 @@
         }
 
         ${moneyHTML(r, staff)}
-
-        ${r.notes ? `<div class="notice">${icon("note-pencil")}<div><strong>Return notes.</strong> ${esc(r.notes)}</div></div>` : ""}
+        ${r.notes ? `<div class="notice">${icon("note-pencil")}<div><strong>Return notes.</strong> ${esc(r.notes)}</div></div>` : ""} 
       </div>
       ${
         opts.actions && opts.actions.length

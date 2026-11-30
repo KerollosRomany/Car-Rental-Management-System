@@ -6,10 +6,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using wayfare_backend;
 using wayfare_backend.Extensions;
+using wayfare_backend.Mappers;
 using wayfare_backend.Models;
 using wayfare_backend.Repositories;
 using wayfare_backend.Repositories.Interfaces;
 using wayfare_backend.Services;
+using wayfare_backend.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +68,8 @@ builder.Services.AddScoped<IRentalRulesService, RentalRulesService>();
 builder.Services.AddScoped<IAdminCarService, AdminCarService>();
 builder.Services.AddScoped<IAdminCustomerRepository, AdminCustomerRepository>();
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+builder.Services.AddScoped<IAdminRentalService, AdminRentalService>();
+builder.Services.AddScoped<AdminRentalMapper>();
 
 var app = builder.Build();
 
