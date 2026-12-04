@@ -4,21 +4,21 @@ App.ready(() => {
   const me = DB.me;
 
   function renderCard() {
-    const count = DB.rentals.filter((r) => r.customerId === me.id && ["completed", "active"].includes(r.status)).length;
-    const soon = me.licenseExpiry && fmt.parse(me.licenseExpiry) - fmt.parse(DB.today) < 90 * 86400000;
-    $("#profile-card").innerHTML = `
-      ${App.avatar(me.name, 84)}
-      <h2>${esc(me.name)}</h2>
-      <p class="muted">${esc(me.email)}</p>
-      <div style="margin-top:10px">
-        ${me.licenseVerified ? `<span class="status status--ok">License verified</span>` : `<span class="status status--warn">License not checked yet</span>`}
-      </div>
-      <dl class="kv profile-facts">
-        <div><dt>Member since</dt><dd>${fmt.date(me.joined)}</dd></div>
-        <div><dt>Rentals taken</dt><dd>${count}</dd></div>
-        <div><dt>License expires</dt><dd>${me.licenseExpiry ? fmt.date(me.licenseExpiry) : "Not added"}</dd></div>
-      </dl>
-      ${soon ? `<div class="notice is-warn" style="margin-top:16px;text-align:left">${icon("warning")}<div>Your license expires soon. Update it before you book.</div></div>` : ""}`;
+      const count = me.rentalsTaken ?? 0;
+      const soon = me.licenseExpiry && fmt.parse(me.licenseExpiry) - fmt.parse(DB.today) < 90 * 86400000;
+      $("#profile-card").innerHTML = `
+        ${App.avatar(me.name, 84)}
+        <h2>${esc(me.name)}</h2>
+        <p class="muted">${esc(me.email)}</p>
+        <div style="margin-top:10px">
+          ${me.licenseVerified ? `<span class="status status--ok">License verified</span>` : `<span class="status status--warn">License not checked yet</span>`}
+        </div>
+        <dl class="kv profile-facts">
+          <div><dt>Member since</dt><dd>${me.joined ? fmt.date(me.joined) : "—"}</dd></div>
+          <div><dt>Rentals taken</dt><dd>${count}</dd></div>
+          <div><dt>License expires</dt><dd>${me.licenseExpiry ? fmt.date(me.licenseExpiry) : "Not added"}</dd></div>
+        </dl>
+        ${soon ? `<div class="notice is-warn" style="margin-top:16px;text-align:left">${icon("warning")}<div>Your license expires soon. Update it before you book.</div></div>` : ""}`;
   }
 
   // Fill the forms

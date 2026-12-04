@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using wayfare_backend.Dtos.AuthDtos;
+using wayfare_backend.Enums.RentalEnums;
 using wayfare_backend.Enums.UserEnums;
 using wayfare_backend.Models;
 using wayfare_backend.Services;
@@ -15,6 +16,7 @@ using wayfare_backend.Services;
 namespace wayfare_backend.Controllers
 {
     [ApiController]
+    [Authorize(Roles = "Customer")]
     [Route("api/[controller]")]
     public class CustomerController : ControllerBase
     {
@@ -31,8 +33,8 @@ namespace wayfare_backend.Controllers
             _context = context;
             _imageService = imageService;
         }
+
         [HttpPut("change-password")]
-        [Authorize(Roles ="Customer")] 
         public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequestDto request)
         {
             if (!ModelState.IsValid)
@@ -61,7 +63,6 @@ namespace wayfare_backend.Controllers
         }
 
         [HttpGet("profile")]
-        [Authorize(Roles = "Customer")]
         public async Task<IActionResult> GetUserProfile()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -73,25 +74,29 @@ namespace wayfare_backend.Controllers
                 return NotFound(new { message = "User does not exist." });
 
             var customer = await _context.Customers.FirstOrDefaultAsync(c => c.UserId == userId);
+            
+            var rentalsTaken = customer == null ? 0 : await _context.Rentals.CountAsync(r =>
+                r.CustomerId == customer.Id &&
+                (r.RentalStatus == RentalStatus.Approved ||
+                r.RentalStatus == RentalStatus.Active ||
+                r.RentalStatus == RentalStatus.Completed));
 
             var profileDto = new UserProfileDto
             {
-                CustomerId = customer?.UserId ?? string.Empty, 
+                CustomerId = customer?.UserId ?? string.Empty,
                 FullName = user.FullName ?? string.Empty,
                 Email = user.Email ?? string.Empty,
                 Phone = user.PhoneNumber ?? string.Empty,
-                JoinedAt = DateTime.UtcNow, 
-                RentalsTaken = 0, 
+                JoinedAt = customer?.JoinedAtDate ?? DateTime.UtcNow,
+                RentalsTaken = rentalsTaken,
                 LicenseExpiry = customer?.LicenseExp,
                 LicenseState = customer?.LicenseState.ToString().ToLower() ?? "pending",
                 LicenseImageUrl = customer?.LicenseImageUrl
             };
-
             return Ok(profileDto);
         }
 
         [HttpPut("profile")]
-        [Authorize(Roles = "Customer")]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileRequestDto request)
         {
             if (!ModelState.IsValid)
@@ -127,24 +132,28 @@ namespace wayfare_backend.Controllers
 
             var customer = await _context.Customers.FirstOrDefaultAsync(c => c.UserId == userId);
 
+            var rentalsTaken = await _context.Rentals.CountAsync(r =>
+                r.CustomerId == customer!.Id &&
+                (r.RentalStatus == RentalStatus.Approved ||
+                r.RentalStatus == RentalStatus.Active ||
+                r.RentalStatus == RentalStatus.Completed));
+
             var profileDto = new UserProfileDto
             {
                 CustomerId = customer?.UserId ?? string.Empty,
                 FullName = user.FullName ?? string.Empty,
                 Email = user.Email ?? string.Empty,
                 Phone = user.PhoneNumber ?? string.Empty,
-                JoinedAt = DateTime.UtcNow,
-                RentalsTaken = 0,
+                JoinedAt = customer?.JoinedAtDate ?? DateTime.UtcNow,
+                RentalsTaken = rentalsTaken,
                 LicenseExpiry = customer?.LicenseExp,
                 LicenseState = customer?.LicenseState.ToString().ToLower() ?? "pending",
                 LicenseImageUrl = customer?.LicenseImageUrl
             };
-
             return Ok(profileDto);
         }
 
         [HttpPut("license")]
-        [Authorize(Roles = "Customer")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> UpdateLicense([FromForm] UpdateLicenseRequestDto request)
         {

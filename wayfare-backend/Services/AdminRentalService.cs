@@ -99,6 +99,8 @@ namespace wayfare_backend.Services
 
             if (rental.Car.Status == Status.Maintenance)
                 throw new InvalidOperationException("Cannot hand over keys while the car is in maintenance.");
+            if(rental.StartDate > DateTime.UtcNow)
+                throw new InvalidOperationException("Can't hand over keys before the start date of the requested rental.");
 
             rental.RentalStatus = RentalStatus.Active;
             rental.StartDate = DateTime.UtcNow;

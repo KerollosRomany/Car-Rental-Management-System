@@ -8,7 +8,7 @@ using wayfare_backend.Services;
 namespace wayfare_backend.Controllers
 {
     [ApiController]
-    [Route("api/admin")]
+    [Route("api/[controller]")]
     [Authorize(Roles = "Admin")]
     public class AdminCarController : ControllerBase
     {

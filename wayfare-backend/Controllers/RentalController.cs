@@ -13,7 +13,7 @@ namespace wayfare_backend.Controllers
 {
     [ApiController]
     [Authorize(Roles = "Customer")]
-    [Route("api/rentalrequest")]
+    [Route("api/[controller]")]
     public class RentalController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -27,6 +27,7 @@ namespace wayfare_backend.Controllers
             _rentalService = rentalService;
         }
 
+        // Post /api/Rental
         [HttpPost]
         public async Task<ActionResult<RentalRequestResponseDto>> CreateRentalRequest(
             [FromBody] CreateRentalRequestDto dto)
@@ -110,6 +111,7 @@ namespace wayfare_backend.Controllers
                 rental.ToRequestResponseDto(_rentalRulesService));
         }
 
+        //Get /api/Rental/{id}
         [HttpGet("{id:int}")]
         public async Task<ActionResult<RentalRequestResponseDto>> GetRentalRequestById(int id)
         {
@@ -140,8 +142,8 @@ namespace wayfare_backend.Controllers
                 .FirstOrDefaultAsync(c => c.UserId == userId);
         }
 
-        // GET /api/customer/rentals
-        [HttpGet("/api/customer/rentals")]
+        // GET /api/Rental/myrentals
+        [HttpGet("myrentals")]
         public async Task<ActionResult<IReadOnlyList<RentalRequestResponseDto>>> ListMyRentals()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -152,8 +154,8 @@ namespace wayfare_backend.Controllers
             return Ok(rentals);
         }
 
-        // PUT /api/customer/refuserental/{id}
-        [HttpPut("/api/customer/refuserental/{id:int}")]
+        // PUT /api/Rental/refuserental/{id}
+        [HttpPut("refuserental/{id:int}")]
         public async Task<ActionResult<RentalRequestResponseDto>> RefuseRental(int id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

@@ -145,9 +145,10 @@ namespace wayfare_backend.Services
                 return ServiceResult<AdminCarDto>.Invalid(errors);
 
             // ---------- Status rules ----------
-            // A car is out on rent if its status is Rented, pending or it has an Active rental.
-            var isOutOnRent = car.Status == Status.Rented ||
-                await _context.Rentals.AnyAsync(r => r.CarId == id && (r.RentalStatus == RentalStatus.Active || r.RentalStatus == RentalStatus.Pending));
+            // Out on rent = keys already handed over (Rented) or an Active rental exists.
+            var hasActiveRental = await _context.Rentals.AnyAsync(r =>
+                r.CarId == id && r.RentalStatus == RentalStatus.Active);
+            var isOutOnRent = car.Status == Status.Rented || hasActiveRental;
 
             if (isOutOnRent && request.Status != Status.Rented)
                 return ServiceResult<AdminCarDto>.Conflict("This car is out on rent, so its status cannot change. Record the return first.");
@@ -158,6 +159,18 @@ namespace wayfare_backend.Services
                     [nameof(request.Status)] = new[] { "Status can only be Available or Maintenance. A car becomes Rented only when keys are handed over." }
                 });
 
+            // new: do not send a car to maintenance while customers still hold bookings for it
+            if (request.Status == Status.Maintenance && car.Status != Status.Maintenance)
+            {
+                var today = DateTime.UtcNow.Date;
+                var hasUpcoming = await _context.Rentals.AnyAsync(r =>
+                    r.CarId == id &&
+                    (r.RentalStatus == RentalStatus.Pending || r.RentalStatus == RentalStatus.Approved) &&
+                    r.EndDate >= today);
+
+                if (hasUpcoming)
+                    return ServiceResult<AdminCarDto>.Conflict("This car has pending or approved bookings. Reject or cancel them first.");
+            }
             // ---------- Branch and plate ----------
             if (request.BranchId != car.BranchId && !await BranchExistsAsync(request.BranchId))
                 return ServiceResult<AdminCarDto>.Invalid("Branch does not exist.");

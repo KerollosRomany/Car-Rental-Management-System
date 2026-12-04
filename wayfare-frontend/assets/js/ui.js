@@ -242,6 +242,24 @@
     if (firstBad) firstBad.focus();
     return !firstBad;
   };
+  App.showServerErrors = (form, err) => {
+    const errors = err && err.data && err.data.errors;
+    if (!errors || Array.isArray(errors)) return false;
+
+    let firstBad = null;
+    for (const [key, messages] of Object.entries(errors)) {
+      const msg = Array.isArray(messages) ? messages[0] : messages;
+      if (!msg) continue;
+      const control = $(`[name="${key}" i]`, form) || $(`#${key.toLowerCase()}`, form);
+      const field = control && control.closest(".field");
+      if (field && control) {
+        setError(field, control, msg);
+        if (!firstBad) firstBad = control;
+      }
+    }
+    if (firstBad) firstBad.focus();
+    return Boolean(firstBad);
+  };
 
   // Clear an error as soon as the person starts fixing it.
   const revalidate = (e) => {
@@ -438,14 +456,13 @@
               <h4>Contact</h4>
               <ul>
                 <li><a href="mailto:hello@wayfare.test">hello@wayfare.test</a></li>
-                <li><a href="tel:+200000000000">+20 000 000 0000</a></li>
+                <li><a href="tel:+200000000000">+20 120 954 1523</a></li>
                 <li>Daily, 8:00 to 22:00</li>
               </ul>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>&copy; ${new Date().getFullYear()} ${App.brand}. College project prototype.</span>
-            <span>Photos from Unsplash</span>
+            <span>&copy; ${new Date().getFullYear()} ${App.brand}. All rights reserved.</span>
           </div>
         </div>
       </footer>`;
@@ -574,7 +591,8 @@
       localStorage.removeItem("authToken");
       localStorage.removeItem("currentUser");
     } catch (err) {
-      /* ignore */
+        console.error(err);
+        if (App.toast) App.toast((err && err.message) || "Something went wrong.", { error: true });
     }
   });
 

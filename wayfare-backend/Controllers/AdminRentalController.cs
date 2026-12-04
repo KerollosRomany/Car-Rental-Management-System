@@ -62,7 +62,7 @@ namespace wayfare_backend.Controllers
             catch (InvalidOperationException ex) { return BadRequest(new { message = ex.Message }); }
         }
 
-        // AdminRentalController.cs
+        // Put /api/AdminRental/return/5
         [HttpPut("return/{id:int}")]
         public async Task<ActionResult<AdminRentalDto>> RecordReturn(int id)
         {

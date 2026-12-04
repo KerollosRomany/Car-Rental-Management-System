@@ -39,11 +39,13 @@ namespace wayfare_backend.Services
 
             if (rental == null)
                 return ServiceResult<RentalRequestResponseDto>.NotFound("Rental not found.");
+                
+            if (rental.RentalStatus != RentalStatus.Pending &&
+                rental.RentalStatus != RentalStatus.Approved)
+                return ServiceResult<RentalRequestResponseDto>.Conflict("Only a pending or approved booking can be cancelled.");
 
-            if (rental.RentalStatus != RentalStatus.Approved)
-                return ServiceResult<RentalRequestResponseDto>.Conflict("Only an approved booking can be refused.");
-
-            // 10% is kept as a fee, 90% is refunded
+            // Pending  -> Cancelled, full refund
+            // Approved -> Refused, 10% kept and 90% refunded
             var refund = _rentalRulesService.CalculateRefund(rental, isCustomerCancellation: true);
 
             rental.RentalStatus = refund.ResultingStatus;

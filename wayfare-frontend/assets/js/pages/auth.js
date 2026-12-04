@@ -60,8 +60,10 @@ App.ready(() => {
       }
       setTimeout(() => (location.href = "index.html"), 800);
     } catch (err) {
-      App.toast(err.message || "Something went wrong. Try again.", { error: true });
-      App.setLoading(submitBtn, false);
+      if (!App.showServerErrors(form, err)) {
+          App.toast(err.message || "Something went wrong. Try again.", { error: true });
+        }
+        App.setLoading(submitBtn, false);
     }
   });
 });
