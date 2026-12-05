@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1320" viewBox="0 0 1100 1320">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="20" width="1060" height="322" rx="0" fill="#fff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="34" y="47.6" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">UC-01  Search and filter cars</text>
+<ellipse cx="400" cy="199" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400" y="203.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Search and filter cars</text>
+<ellipse cx="760" cy="199" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="760" y="203.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Check car availability</text>
+<ellipse cx="100" cy="85" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="97" x2="100" y2="131" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="111" x2="122" y2="111" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="131" x2="83" y2="161" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="131" x2="117" y2="161" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="184.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Visitor</text>
+<line x1="124" y1="113" x2="286" y2="199" stroke="#1f2933" stroke-width="1.5"/>
+<ellipse cx="100" cy="221" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="233" x2="100" y2="267" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="247" x2="122" y2="247" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="267" x2="83" y2="297" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="267" x2="117" y2="297" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="320.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<line x1="124" y1="249" x2="286" y2="199" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="646,199 514,199" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="525" y1="193" x2="514" y2="199" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="525" y1="205" x2="514" y2="199" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="535.4" y="182.4" width="89.1" height="33.2" fill="#fff"/>
+<text x="580" y="195.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«extend»</text>
+<text x="580" y="211.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">[dates given]</text>
+<rect x="20" y="358" width="1060" height="322" rx="0" fill="#fff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="34" y="385.6" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">UC-02  View car details and booked dates</text>
+<ellipse cx="400" cy="537" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400" y="532.8" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View car details</text>
+<text x="400" y="551.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">and booked dates</text>
+<ellipse cx="100" cy="423" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="435" x2="100" y2="469" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="449" x2="122" y2="449" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="469" x2="83" y2="499" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="469" x2="117" y2="499" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="522.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Visitor</text>
+<line x1="124" y1="451" x2="286" y2="537" stroke="#1f2933" stroke-width="1.5"/>
+<ellipse cx="100" cy="559" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="571" x2="100" y2="605" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="585" x2="122" y2="585" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="605" x2="83" y2="635" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="605" x2="117" y2="635" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="658.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<line x1="124" y1="587" x2="286" y2="537" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="696" width="1060" height="200" rx="0" fill="#fff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="34" y="723.6" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">UC-03  Register</text>
+<ellipse cx="400" cy="814" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400" y="818.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Register</text>
+<ellipse cx="760" cy="814" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="760" y="818.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Upload photo</text>
+<ellipse cx="100" cy="768" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="780" x2="100" y2="814" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="794" x2="122" y2="794" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="814" x2="83" y2="844" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="814" x2="117" y2="844" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="867.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Visitor</text>
+<line x1="124" y1="796" x2="286" y2="814" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="514,814 646,814" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="635" y1="820" x2="646" y2="814" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="635" y1="808" x2="646" y2="814" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="547.9" y="805.2" width="64.2" height="17.6" fill="#fff"/>
+<text x="580" y="818.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<ellipse cx="1010" cy="768" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1010" y1="780" x2="1010" y2="814" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="988" y1="794" x2="1032" y2="794" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1010" y1="814" x2="993" y2="844" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1010" y1="814" x2="1027" y2="844" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1010" y="867.5" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">«service»</text>
+<text x="1010" y="887.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Cloudflare R2</text>
+<line x1="874" y1="814" x2="988" y2="796" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="912" width="1060" height="186" rx="0" fill="#fff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="34" y="939.6" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">UC-04  Log in / log out</text>
+<ellipse cx="400" cy="1023" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400" y="1027.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Log in / log out</text>
+<ellipse cx="100" cy="977" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="989" x2="100" y2="1023" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="1003" x2="122" y2="1003" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="1023" x2="83" y2="1053" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="1023" x2="117" y2="1053" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="1076.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<line x1="124" y1="1005" x2="286" y2="1023" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="1114" width="1060" height="186" rx="0" fill="#fff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="34" y="1141.6" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">UC-05  Manage own profile</text>
+<ellipse cx="400" cy="1225" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400" y="1229.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Manage own profile</text>
+<ellipse cx="100" cy="1179" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="1191" x2="100" y2="1225" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="78" y1="1205" x2="122" y2="1205" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="1225" x2="83" y2="1255" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100" y1="1225" x2="117" y2="1255" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100" y="1278.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<line x1="124" y1="1207" x2="286" y2="1225" stroke="#1f2933" stroke-width="1.5"/>
+</svg>

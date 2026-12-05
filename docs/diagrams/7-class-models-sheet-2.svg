@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1520" viewBox="0 0 1100 1520">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="20" width="520" height="132" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="20" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="38.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«enumeration»</text>
+<text x="280" y="58.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ServiceErrorType</text>
+<text x="30" y="84.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">None</text>
+<text x="30" y="103.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">Validation</text>
+<text x="30" y="122.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">NotFound</text>
+<text x="30" y="141.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">Conflict</text>
+<text x="20" y="189.9" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Data access and configuration</text>
+<rect x="20" y="202" width="520" height="185" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="202" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="223.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AppDbContext</text>
+<text x="30" y="252.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Branches : DbSet&lt;Branch&gt;</text>
+<text x="30" y="271.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Cars : DbSet&lt;Car&gt;</text>
+<text x="30" y="290.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CarImages : DbSet&lt;CarImage&gt;</text>
+<text x="30" y="309.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Customers : DbSet&lt;Customer&gt;</text>
+<text x="30" y="328.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Rentals : DbSet&lt;Rental&gt;</text>
+<line x1="20" y1="339" x2="540" y2="339" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="357.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AppDbContext(options : DbContextOptions&lt;AppDbContext&gt;)</text>
+<text x="30" y="376.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933"># OnModelCreating(builder : ModelBuilder) : void</text>
+<rect x="20" y="405" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="405" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="426.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ApplicationUserConfiguration</text>
+<text x="30" y="455.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;ApplicationUser&gt;) : void</text>
+<rect x="20" y="484" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="484" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="505.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">BranchConfiguration</text>
+<text x="30" y="534.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;Branch&gt;) : void</text>
+<rect x="20" y="563" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="563" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="584.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarConfiguration</text>
+<text x="30" y="613.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;Car&gt;) : void</text>
+<rect x="20" y="642" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="642" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="663.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarImageConfiguration</text>
+<text x="30" y="692.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;CarImage&gt;) : void</text>
+<rect x="20" y="721" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="721" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="742.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CustomerConfiguration</text>
+<text x="30" y="771.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;Customer&gt;) : void</text>
+<rect x="20" y="800" width="520" height="61" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="800" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="821.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalConfiguration</text>
+<text x="30" y="850.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Configure(builder : EntityTypeBuilder&lt;Rental&gt;) : void</text>
+<text x="20" y="899.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Controllers</text>
+<rect x="20" y="911" width="520" height="218" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="911" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="929.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="280" y="949.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminCarController</text>
+<text x="30" y="975.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- MaxRequestSize : long</text>
+<text x="30" y="994.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _carService : IAdminCarService</text>
+<line x1="20" y1="1005" x2="540" y2="1005" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="1023.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AdminCarController(carService : IAdminCarService)</text>
+<text x="30" y="1042.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListCars() : IEnumerable&lt;AdminCarDto&gt;</text>
+<text x="30" y="1061.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AddCar(request : AddCarRequestDto) : AdminCarDto</text>
+<text x="30" y="1080.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ EditCar(id : int, request : EditCarRequestDto) : AdminCarDto</text>
+<text x="30" y="1099.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ DeleteCar(id : int) : IActionResult</text>
+<text x="30" y="1118.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- ToErrorResponse(result : ServiceResult) : ActionResult</text>
+<rect x="20" y="1147" width="520" height="142" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="1147" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="1165.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="280" y="1185.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminController</text>
+<text x="30" y="1211.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _userManager : UserManager&lt;ApplicationUser&gt;</text>
+<line x1="20" y1="1222" x2="540" y2="1222" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="1240.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AdminController(userManager : UserManager&lt;ApplicationUser&gt;)</text>
+<text x="30" y="1259.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetAdminProfile() : IActionResult</text>
+<text x="30" y="1278.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ UpdateAdminProfile(request : UpdateAdminProfileRequestDto) : IActionResult</text>
+<rect x="20" y="1307" width="520" height="161" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="1307" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="1325.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="280" y="1345.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminCustomerController</text>
+<text x="30" y="1371.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _customerRepo : IAdminCustomerRepository</text>
+<line x1="20" y1="1382" x2="540" y2="1382" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="1400.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AdminCustomerController(customerRepo : IAdminCustomerRepository)</text>
+<text x="30" y="1419.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListCustomersAsync() : IActionResult</text>
+<text x="30" y="1438.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListCustomerDetailsByIdAsync(id : int) : IActionResult</text>
+<text x="30" y="1457.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ SetLicenseVerifiedAsync(id : int, dto : VerifyLicenseDto) : IActionResult</text>
+<rect x="560" y="20" width="520" height="199" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="20" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="38.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="58.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminRentalController</text>
+<text x="570" y="84.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _adminRentalService : IAdminRentalService</text>
+<line x1="560" y1="95" x2="1080" y2="95" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="113.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AdminRentalController(adminRentalService : IAdminRentalService)</text>
+<text x="570" y="132.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetAll(status : string?) : List&lt;AdminRentalDto&gt;</text>
+<text x="570" y="151.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Approve(id : int) : AdminRentalDto</text>
+<text x="570" y="170.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Reject(id : int, dto : RejectRentalDto) : AdminRentalDto</text>
+<text x="570" y="189.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ HandOverKeys(id : int) : AdminRentalDto</text>
+<text x="570" y="208.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RecordReturn(id : int) : AdminRentalDto</text>
+<rect x="560" y="237" width="520" height="237" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="237" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="255.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="275.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AuthenticationController</text>
+<text x="570" y="301.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _userManager : UserManager&lt;ApplicationUser&gt;</text>
+<text x="570" y="320.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="570" y="339.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _imageService : IImageService</text>
+<text x="570" y="358.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _jwtTokenService : JwtTokenService</text>
+<line x1="560" y1="369" x2="1080" y2="369" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="387.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AuthenticationController(userManager : UserManager&lt;ApplicationUser&gt;,</text>
+<text x="592" y="406.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">context : AppDbContext, imageService : IImageService, jwtTokenService</text>
+<text x="592" y="425.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: JwtTokenService)</text>
+<text x="570" y="444.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Register(request : RegisterRequestDto) : IActionResult</text>
+<text x="570" y="463.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ Login(request : LoginRequestDto) : IActionResult</text>
+<rect x="560" y="492" width="520" height="123" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="492" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="510.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="530.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">BranchesController</text>
+<text x="570" y="556.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<line x1="560" y1="567" x2="1080" y2="567" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="585.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ BranchesController(context : AppDbContext)</text>
+<text x="570" y="604.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetBranches() : IEnumerable&lt;BranchDto&gt;</text>
+<rect x="560" y="633" width="520" height="180" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="633" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="651.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="671.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarController</text>
+<text x="570" y="697.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="570" y="716.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _rentalRulesService : IRentalRulesService</text>
+<line x1="560" y1="727" x2="1080" y2="727" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="745.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CarController(context : AppDbContext, rentalRulesService</text>
+<text x="592" y="764.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IRentalRulesService)</text>
+<text x="570" y="783.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetCars(query : CarFilterQueryDto) : IEnumerable&lt;CarListItemDto&gt;</text>
+<text x="570" y="802.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetCarById(id : int) : CarDetailsDto</text>
+<rect x="560" y="831" width="520" height="237" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="831" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="849.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="869.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CustomerController</text>
+<text x="570" y="895.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _userManager : UserManager&lt;ApplicationUser&gt;</text>
+<text x="570" y="914.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="570" y="933.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _imageService : IImageService</text>
+<line x1="560" y1="944" x2="1080" y2="944" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="962.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CustomerController(userManager : UserManager&lt;ApplicationUser&gt;, context</text>
+<text x="592" y="981.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: AppDbContext, imageService : IImageService)</text>
+<text x="570" y="1000.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ChangePassword(request : ChangePasswordRequestDto) : IActionResult</text>
+<text x="570" y="1019.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetUserProfile() : IActionResult</text>
+<text x="570" y="1038.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ UpdateProfile(request : UpdateProfileRequestDto) : IActionResult</text>
+<text x="570" y="1057.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ UpdateLicense(request : UpdateLicenseRequestDto) : IActionResult</text>
+<rect x="560" y="1086" width="520" height="123" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="1086" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="1104.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="820" y="1124.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">PaymentController</text>
+<text x="570" y="1150.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _paymentRepo : IPaymentRepository</text>
+<line x1="560" y1="1161" x2="1080" y2="1161" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="1179.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ PaymentController(paymentRepo : IPaymentRepository)</text>
+<text x="570" y="1198.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetPaymentsListAsync() : IActionResult</text>
+</svg>

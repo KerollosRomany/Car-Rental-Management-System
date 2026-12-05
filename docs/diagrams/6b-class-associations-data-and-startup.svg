@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="940" viewBox="0 0 1530 940">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="640" y="40" width="300" height="56" rx="0" fill="#eceaea" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="640" y="40" width="300" height="56" rx="0" fill="#eceaea" stroke="#1f2933" stroke-width="1.5"/>
+<text x="790" y="63.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«ASP.NET Identity»</text>
+<text x="790" y="83.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IdentityDbContext&lt;ApplicationUser&gt;</text>
+<rect x="690" y="230" width="200" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="690" y="230" width="200" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="790" y="263.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AppDbContext</text>
+<rect x="25" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="25" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="137.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ApplicationUser</text>
+<rect x="275" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="275" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="387.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Branch</text>
+<rect x="525" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="525" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="637.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Car</text>
+<rect x="775" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="775" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="887.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarImage</text>
+<rect x="1025" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1025" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1137.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<rect x="1275" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1275" y="430" width="225" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1387.5" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Rental</text>
+<rect x="20" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="139" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ApplicationUserConfiguration</text>
+<rect x="270" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="270" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="389" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">BranchConfiguration</text>
+<rect x="520" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="520" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="639" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarConfiguration</text>
+<rect x="770" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="770" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="889" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarImageConfiguration</text>
+<rect x="1020" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1020" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1139" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CustomerConfiguration</text>
+<rect x="1270" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1270" y="580" width="238" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1389" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalConfiguration</text>
+<rect x="300" y="40" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="300" y="40" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420" y="63.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«migration»</text>
+<text x="420" y="83.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">InitialCreate</text>
+<rect x="300" y="110" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="300" y="110" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420" y="133.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«migration»</text>
+<text x="420" y="153.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">FixEnumsAndRentalFields</text>
+<rect x="300" y="180" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="300" y="180" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420" y="203.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«migration»</text>
+<text x="420" y="223.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AppDbContextModelSnapshot</text>
+<rect x="20" y="230" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="230" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="130" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="130" y="273.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">DataSeederExtension</text>
+<rect x="20" y="320" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="320" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="130" y="343.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="130" y="363.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminDataSeeder</text>
+<rect x="1030" y="230" width="230" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1030" y="230" width="230" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1145" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="1145" y="273.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AuthenticationExtensions</text>
+<rect x="1310" y="230" width="200" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1310" y="230" width="200" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1410" y="263.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">JwtTokenService</text>
+<rect x="280" y="730" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="280" y="730" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="390" y="753.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="390" y="773.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ImageServiceExtensions</text>
+<rect x="660" y="730" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="660" y="730" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="770" y="753.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="770" y="773.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IImageService</text>
+<rect x="1060" y="730" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1060" y="730" width="240" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1180" y="763.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CloudflareImageService</text>
+<polyline points="790,230 790,96" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="790.0,96.0 799.0,111.0 781.0,111.0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 170,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="179.3573801023071" y1="421.66696708149146" x2="170" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="182.07221435630083" y1="433.35583678618667" x2="170" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 387,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="395.33967285503786" y1="420.6485371908485" x2="387" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="399.37748588207785" y1="431.94880559291164" x2="387" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 637,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="640.8980117255909" y1="418.09178835478826" x2="637" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="649.1223881136508" y1="426.8301882671019" x2="637" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 887,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="875.8782115584321" y1="424.22888036330863" x2="887" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="885.8308011115286" y1="417.5247054560144" x2="887" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 1137,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="1124.5403485876973" y1="431.3255514640732" x2="1137" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1129.1398524630358" y1="420.2420247644732" x2="1137" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="790,286 1387,430" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="1374.8997850824874" y1="433.2534287989759" x2="1387" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1377.7135613410612" y1="421.5879813936388" x2="1387" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="139,580 137.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="143.6747457959646" y1="496.9028672538566" x2="137.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="131.67627334489129" y1="497.09433223977794" x2="137.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="389,580 387.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="393.6747457959646" y1="496.9028672538566" x2="387.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="381.6762733448913" y1="497.09433223977794" x2="387.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="639,580 637.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="643.6747457959647" y1="496.9028672538566" x2="637.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="631.6762733448912" y1="497.09433223977794" x2="637.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="889,580 887.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="893.6747457959647" y1="496.9028672538566" x2="887.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="881.6762733448912" y1="497.09433223977794" x2="887.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1139,580 1137.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1143.6747457959646" y1="496.9028672538566" x2="1137.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1131.6762733448913" y1="497.09433223977794" x2="1137.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1389,580 1387.5,486" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1393.6747457959646" y1="496.9028672538566" x2="1387.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1381.6762733448913" y1="497.09433223977794" x2="1387.5" y2="486" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="540,68 690,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="678.4746162324302" y1="253.08415531060643" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="687.8932094188312" y1="245.6484238476582" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="540,138 690,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="677.6622728108001" y1="255.81356733355952" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="685.1586133814532" y1="246.44314162024315" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="540,208 690,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="677.6671171253433" y1="260.2135943621179" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="681.4618503175454" y1="248.82939478551168" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="240,258 690,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="679" y1="264" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="679" y1="252" x2="690" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="130,286 130,320" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="124" y1="309" x2="130" y2="320" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="136" y1="309" x2="130" y2="320" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="130,376 137.5,430" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="130.04379427691194" y1="419.92999522269287" x2="137.5" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="141.92970155504494" y1="418.27917476739657" x2="137.5" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1030,258 890,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="901" y1="252" x2="890" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="901" y1="264" x2="890" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1260,258 1310,258" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1299" y1="264" x2="1310" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1299" y1="252" x2="1310" y2="258" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1100,286 1100,405 220,405 220,430" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="214" y1="419" x2="220" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="226" y1="419" x2="220" y2="430" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="500,758 660,758" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="649" y1="764" x2="660" y2="758" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="649" y1="752" x2="660" y2="758" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="390,786 390,830 1180,830 1180,786" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1186" y1="797" x2="1180" y2="786" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1174" y1="797" x2="1180" y2="786" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1060,758 880,758" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<polygon points="880.0,758.0 895.0,749.0 895.0,767.0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="870" width="1470" height="46" rx="0" fill="#fffbe6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="765" y="897.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933">AppDbContext applies all the configuration classes of the assembly in OnModelCreating.</text>
+</svg>

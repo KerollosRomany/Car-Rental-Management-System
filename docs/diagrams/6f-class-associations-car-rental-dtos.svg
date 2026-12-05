@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1190" viewBox="0 0 1540 1190">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="30" y="130" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="130" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="140" y="153.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="140" y="173.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarController</text>
+<rect x="30" y="420" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="420" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="140" y="443.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="140" y="463.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminCarController</text>
+<rect x="30" y="655" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="655" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="140" y="678.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="140" y="698.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalController</text>
+<rect x="30" y="825" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="825" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="140" y="848.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="140" y="868.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminRentalController</text>
+<rect x="420" y="40" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="40" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="73.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarFilterQueryDto</text>
+<rect x="420" y="130" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="130" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="153.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="545" y="173.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarListItemDto</text>
+<rect x="420" y="220" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="220" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="243.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="545" y="263.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarDetailsDto</text>
+<rect x="420" y="330" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="330" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="363.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AddCarRequestDto</text>
+<rect x="420" y="420" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="420" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="453.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">EditCarRequestDto</text>
+<rect x="420" y="510" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="510" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="533.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="545" y="553.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminCarDto</text>
+<rect x="420" y="620" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="620" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="653.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CreateRentalRequestDto</text>
+<rect x="420" y="690" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="690" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="713.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="545" y="733.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalRequestResponseDto</text>
+<rect x="420" y="780" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="780" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="813.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RejectRentalDto</text>
+<rect x="420" y="870" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="420" y="870" width="250" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="545" y="903.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminRentalDto</text>
+<rect x="840" y="300" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="840" y="300" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="950" y="323.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="950" y="343.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">BookedRangeDto</text>
+<rect x="840" y="580" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="840" y="580" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="950" y="603.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="950" y="623.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminCarImageDto</text>
+<rect x="840" y="960" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="840" y="960" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="950" y="993.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentedCarDto</text>
+<rect x="840" y="1040" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="840" y="1040" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="950" y="1073.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentingCustomerDto</text>
+<rect x="1280" y="220" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1280" y="220" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1390" y="243.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="1390" y="263.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CarMapper</text>
+<rect x="1280" y="400" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1280" y="400" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1390" y="433.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Car</text>
+<rect x="1280" y="690" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1280" y="690" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1390" y="713.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«static»</text>
+<text x="1390" y="733.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalMapper</text>
+<rect x="1280" y="780" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1280" y="780" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1390" y="813.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">Rental</text>
+<rect x="1280" y="870" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1280" y="870" width="220" height="56" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1390" y="903.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminRentalMapper</text>
+<polyline points="250,158 420,68" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="413.0856592426965" y1="78.44949242269173" x2="420" y2="68" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="407.4710065976681" y1="67.84403742652698" x2="420" y2="68" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,158 420,158" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="409" y1="164" x2="420" y2="158" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="409" y1="152" x2="420" y2="158" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,158 420,248" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="407.4710065976681" y1="248.155962573473" x2="420" y2="248" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="413.0856592426965" y1="237.55050757730828" x2="420" y2="248" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,448 420,358" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="413.0856592426965" y1="368.4494924226918" x2="420" y2="358" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="407.4710065976681" y1="357.844037426527" x2="420" y2="358" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,448 420,448" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="409" y1="454" x2="420" y2="448" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="409" y1="442" x2="420" y2="448" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,448 420,538" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="407.4710065976681" y1="538.1559625734731" x2="420" y2="538" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="413.0856592426965" y1="527.5505075773083" x2="420" y2="538" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,683 420,648" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="410.4358900481997" y1="656.0949243869153" x2="420" y2="648" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="408.0160550001539" y1="644.3414398678354" x2="420" y2="648" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,683 420,718" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="408.0160550001539" y1="721.6585601321646" x2="420" y2="718" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="410.4358900481997" y1="709.9050756130847" x2="420" y2="718" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,853 420,808" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="410.9015978554211" y1="816.6150495306482" x2="420" y2="808" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="407.8308871316257" y1="805.01458679631" x2="420" y2="808" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="250,853 420,898" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="407.8308871316257" y1="900.98541320369" x2="420" y2="898" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="410.9015978554211" y1="889.3849504693518" x2="420" y2="898" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="545,420 545,386" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="545.0,386.0 554.0,401.0 536.0,401.0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="670,262 840,328" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="670.0,262.0 681.5,260.0 688.6,269.2 677.2,271.2" fill="#1f2933" stroke="#1f2933" stroke-width="1.5"/>
+<text x="702.6163947080713" y="266.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<text x="820.4126156864104" y="312.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">0..*</text>
+<polyline points="670,552 840,608" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="670.0,552.0 681.4,549.4 689.0,558.3 677.6,560.8" fill="#1f2933" stroke="#1f2933" stroke-width="1.5"/>
+<text x="702.2259782181839" y="554.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<text x="819.0374704794338" y="593.3" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1..8</text>
+<polyline points="620,926 620,988 840,988" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="620.0,926.0 626.0,936.0 620.0,946.0 614.0,936.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5"/>
+<text x="638" y="958.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<text x="812" y="981.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<polyline points="520,926 520,1068 840,1068" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="520.0,926.0 526.0,936.0 520.0,946.0 514.0,936.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5"/>
+<text x="538" y="958.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<text x="812" y="1061.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<polyline points="1280,248 670,158" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="681.757959239205" y1="153.66982742501006" x2="670" y2="158" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="680.0064287594338" y1="165.54131178790385" x2="670" y2="158" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1280,248 670,236" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="681.1158821120795" y1="230.21751222479858" x2="670" y2="236" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="680.8798622028875" y1="242.21519094205323" x2="670" y2="236" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1280,260 1180,524 670,524" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="681" y1="518" x2="670" y2="524" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="681" y1="530" x2="670" y2="524" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1390,276 1390,400" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1384" y1="389" x2="1390" y2="400" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1396" y1="389" x2="1390" y2="400" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1280,718 670,718" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="681" y1="712" x2="670" y2="718" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="681" y1="724" x2="670" y2="718" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1390,746 1390,780" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1384" y1="769" x2="1390" y2="780" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1396" y1="769" x2="1390" y2="780" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1280,898 670,898" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="681" y1="892" x2="670" y2="898" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="681" y1="904" x2="670" y2="898" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="1390,870 1390,836" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1396" y1="847" x2="1390" y2="836" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1384" y1="847" x2="1390" y2="836" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="30" y="1120" width="1480" height="46" rx="0" fill="#fffbe6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="770" y="1147.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933">Solid arrow: keeps a reference. Dashed arrow: uses. Hollow triangle: inheritance (dashed: implements). Diamond: composition.</text>
+</svg>

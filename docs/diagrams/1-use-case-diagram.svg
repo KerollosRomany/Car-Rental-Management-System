@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1710" height="1470" viewBox="0 0 1710 1470">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="250" y="120" width="1140" height="1320" rx="0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="560" y="156.3" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">Wayfare Car Rental Management System</text>
+<ellipse cx="520" cy="220" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="224.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Search and filter cars</text>
+<ellipse cx="520" cy="315" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="310.8" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View car details</text>
+<text x="520" y="329.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">and booked dates</text>
+<ellipse cx="520" cy="410" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="414.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Register</text>
+<ellipse cx="520" cy="520" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="524.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Log in / log out</text>
+<ellipse cx="520" cy="615" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="619.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Manage own profile</text>
+<ellipse cx="520" cy="710" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="714.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Change password</text>
+<ellipse cx="520" cy="805" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="809.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Update driving license</text>
+<ellipse cx="520" cy="940" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="944.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Request rental</text>
+<ellipse cx="520" cy="1100" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="1104.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Cancel rental</text>
+<ellipse cx="520" cy="1220" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520" y="1224.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View my rentals</text>
+<ellipse cx="880" cy="410" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="414.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Upload photo</text>
+<ellipse cx="880" cy="870" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="874.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Check car availability</text>
+<ellipse cx="880" cy="955" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="959.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Calculate total price</text>
+<ellipse cx="880" cy="1040" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="1044.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Take payment</text>
+<ellipse cx="880" cy="1135" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="1139.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Refund payment</text>
+<ellipse cx="880" cy="1260" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="1255.8" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Keep 10%</text>
+<text x="880" y="1274.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">cancellation fee</text>
+<ellipse cx="1230" cy="220" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="224.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Staff log in / log out</text>
+<ellipse cx="1230" cy="315" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="319.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View dashboard</text>
+<ellipse cx="1230" cy="410" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="414.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Add car</text>
+<ellipse cx="1230" cy="505" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="500.8" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Edit car / set</text>
+<text x="1230" y="519.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">maintenance</text>
+<ellipse cx="1230" cy="600" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="604.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Delete car</text>
+<ellipse cx="1230" cy="695" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="699.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View customers</text>
+<ellipse cx="1230" cy="790" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="794.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Verify license</text>
+<ellipse cx="1230" cy="885" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="889.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Approve request</text>
+<ellipse cx="1230" cy="980" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="984.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Reject request</text>
+<ellipse cx="1230" cy="1075" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="1079.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Hand over keys</text>
+<ellipse cx="1230" cy="1170" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="1174.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Record return</text>
+<ellipse cx="1230" cy="1265" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="1269.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">View payments</text>
+<ellipse cx="1230" cy="1360" rx="114" ry="34" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1230" y="1364.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">Manage staff profile</text>
+<ellipse cx="110" cy="264" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="276" x2="110" y2="310" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="88" y1="290" x2="132" y2="290" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="310" x2="93" y2="340" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="310" x2="127" y2="340" stroke="#1f2933" stroke-width="1.5"/>
+<text x="110" y="363.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Visitor</text>
+<ellipse cx="110" cy="824" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="836" x2="110" y2="870" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="88" y1="850" x2="132" y2="850" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="870" x2="93" y2="900" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="110" y1="870" x2="127" y2="900" stroke="#1f2933" stroke-width="1.5"/>
+<text x="110" y="923.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Customer</text>
+<ellipse cx="1620" cy="754" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1620" y1="766" x2="1620" y2="800" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1642" y2="780" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1620" y1="800" x2="1603" y2="830" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1620" y1="800" x2="1637" y2="830" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1620" y="853.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">Staff (Admin)</text>
+<ellipse cx="880" cy="19" rx="12" ry="12" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="880" y1="31" x2="880" y2="65" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="858" y1="45" x2="902" y2="45" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="880" y1="65" x2="863" y2="95" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="880" y1="65" x2="897" y2="95" stroke="#1f2933" stroke-width="1.5"/>
+<text x="880" y="118.3" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold"></text>
+<text x="845" y="40.8" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" fill="#1f2933" font-weight="bold">«service»</text>
+<text x="845" y="59.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" fill="#1f2933" font-weight="bold">Cloudflare R2</text>
+<polyline points="110,810 110,378" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polygon points="110.0,378.0 119.0,393.0 101.0,393.0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="292" x2="406" y2="220" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="292" x2="406" y2="315" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="292" x2="406" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="520" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="615" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="710" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="805" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="940" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="1100" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="134" y1="852" x2="406" y2="1220" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="220" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="315" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="505" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="600" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="695" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="790" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="885" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="980" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="1075" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="1170" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="1265" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1598" y1="780" x2="1344" y2="1360" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="880" y1="97" x2="880" y2="376" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="902,45 1105,45 1105,600 1116,600" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+<polyline points="634,410 766,410" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="755" y1="416" x2="766" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="755" y1="404" x2="766" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="667.9" y="401.2" width="64.2" height="17.6" fill="#fff"/>
+<text x="700" y="414.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="819.9685611519315,438.904026112033 745,475 745,805 634,805" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="645" y1="799" x2="634" y2="805" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="645" y1="811" x2="634" y2="805" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="706.7" y="623.4" width="76.6" height="33.2" fill="#fff"/>
+<text x="745" y="636.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«extend»</text>
+<text x="745" y="652.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">[new photo]</text>
+<polyline points="1116,410 994,410" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1005" y1="404" x2="994" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1005" y1="416" x2="994" y2="410" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1022.9" y="401.2" width="64.2" height="17.6" fill="#fff"/>
+<text x="1055" y="414.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="964.3114794490713,432.8845444218908 1145.6885205509288,482.1154555781092" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1133.5009227403855" y1="485.02448627723214" x2="1145.6885205509288" y2="482.1154555781092" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1136.6443303204803" y1="473.4435109821457" x2="1145.6885205509288" y2="482.1154555781092" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1013.6" y="440.9" width="82.9" height="33.2" fill="#fff"/>
+<text x="1055" y="453.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«extend»</text>
+<text x="1055" y="469.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">[new photos]</text>
+<polyline points="778.9222606893934,854.276796107239 655,835 655,240 622.0978115913645,235.1256017172392" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="633.8583416437939" y1="230.80241621510004" x2="622.0978115913645" y2="235.1256017172392" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="632.0997577107203" y1="242.67285776334649" x2="622.0978115913645" y2="235.1256017172392" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="610.4" y="550.4" width="89.1" height="33.2" fill="#fff"/>
+<text x="655" y="563.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«extend»</text>
+<text x="655" y="579.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">[dates given]</text>
+<polyline points="615.4969197468687,921.4311544936644 784.5030802531313,888.5688455063356" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="774.8505289213903" y1="896.5581040944716" x2="784.5030802531313" y2="888.5688455063356" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="772.5600930121635" y1="884.7787194184485" x2="784.5030802531313" y2="888.5688455063356" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="676.4" y="894.6" width="64.2" height="17.6" fill="#fff"/>
+<text x="708.4503080253131" y="907.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="632.903514023321,944.704313084305 767.096485976679,950.295686915695" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="755.85623890439" y1="955.8325493624151" x2="767.096485976679" y2="950.295686915695" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="756.3558054409361" y1="943.8429524853069" x2="767.096485976679" y2="950.295686915695" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="684.0" y="939.4" width="64.2" height="17.6" fill="#fff"/>
+<text x="716.1031566344029" y="952.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="603.421846587907,963.1727351633075 796.578153412093,1016.8272648366925" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="784.3735932234471" y1="1019.6642897928251" x2="796.578153412093" y2="1016.8272648366925" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="787.5853195888802" y1="1008.1020748772659" x2="796.578153412093" y2="1016.8272648366925" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="677.6" y="983.9" width="64.2" height="17.6" fill="#fff"/>
+<text x="709.6578153412094" y="996.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="1117.1590713858836,880.1639602022522 992.8409286141164,874.8360397977478" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="1004.0877474984638" y1="869.3125386451559" x2="992.8409286141164" y2="874.8360397977478" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="1003.5739334377577" y1="881.3015333949679" x2="992.8409286141164" y2="874.8360397977478" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1022.9" y="868.7" width="64.2" height="17.6" fill="#fff"/>
+<text x="1055" y="881.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="1166.3203080608703,1008.201006430186 943.6796919391297,1106.798993569814" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="951.3079782756096" y1="1096.8587094909421" x2="943.6796919391297" y2="1106.798993569814" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="956.1670921748743" y1="1107.830902166701" x2="943.6796919391297" y2="1106.798993569814" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1056.3" y="1033.9" width="64.2" height="17.6" fill="#fff"/>
+<text x="1088.396092418261" y="1046.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="628.3866055566127,1110.5375866513373 771.6133944433873,1124.4624133486627" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="760.0844198195897" y1="1129.3698306045958" x2="771.6133944433873" y2="1124.4624133486627" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="761.2456115083174" y1="1117.4261446633955" x2="771.6133944433873" y2="1124.4624133486627" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="667.9" y="1108.7" width="64.2" height="17.6" fill="#fff"/>
+<text x="700" y="1121.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«include»</text>
+<polyline points="816.4770337307576,1231.7675705470033 583.5229662692424,1128.2324294529967" fill="none" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="596.0117241003859" y1="1127.217083287863" x2="583.5229662692424" y2="1128.2324294529967" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="591.1380625077445" y1="1138.182821871306" x2="583.5229662692424" y2="1128.2324294529967" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="651.5" y="1168.6" width="120.3" height="33.2" fill="#fff"/>
+<text x="711.6477033730757" y="1181.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«extend»</text>
+<text x="711.6477033730757" y="1197.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">[already approved]</text>
+<rect x="330" y="1355" width="640" height="70" rx="0" fill="#fffbe6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="650" y="1386.1" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933">Note: every customer and staff use case, except browsing, registering</text>
+<text x="650" y="1403.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#1f2933">and logging in, needs the actor to be logged in.</text>
+</svg>

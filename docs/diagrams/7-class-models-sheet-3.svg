@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1520" viewBox="0 0 1100 1520">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="20" width="520" height="275" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="20" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="38.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«controller»</text>
+<text x="280" y="58.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalController</text>
+<text x="30" y="84.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="30" y="103.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _rentalRulesService : IRentalRulesService</text>
+<text x="30" y="122.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _rentalService : ICustomerRentalService</text>
+<line x1="20" y1="133" x2="540" y2="133" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="151.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RentalController(context : AppDbContext, rentalRulesService</text>
+<text x="52" y="170.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IRentalRulesService, rentalService : ICustomerRentalService)</text>
+<text x="30" y="189.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CreateRentalRequest(dto : CreateRentalRequestDto)</text>
+<text x="52" y="208.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: RentalRequestResponseDto</text>
+<text x="30" y="227.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetRentalRequestById(id : int) : RentalRequestResponseDto</text>
+<text x="30" y="246.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- GetCurrentCustomerAsync() : Customer?</text>
+<text x="30" y="265.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListMyRentals() : IReadOnlyList&lt;RentalRequestResponseDto&gt;</text>
+<text x="30" y="284.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RefuseRental(id : int) : RentalRequestResponseDto</text>
+<text x="20" y="332.9" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Services and repositories</text>
+<rect x="20" y="345" width="520" height="94" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="345" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="363.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="280" y="383.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IImageService</text>
+<text x="30" y="409.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ UploadImageAsync(file : IFormFile?, folderName : string) : string?</text>
+<text x="30" y="428.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ DeleteImageAsync(imageUrl : string?) : void</text>
+<rect x="20" y="457" width="520" height="261" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="457" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="478.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CloudflareImageService</text>
+<text x="30" y="507.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- MaxFileSize : long</text>
+<text x="30" y="526.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- AllowedExtensions : string[]</text>
+<text x="30" y="545.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _s3Client : IAmazonS3</text>
+<text x="30" y="564.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _bucketName : string</text>
+<text x="30" y="583.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _publicUrl : string</text>
+<line x1="20" y1="594" x2="540" y2="594" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="612.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CloudflareImageService(configuration : IConfiguration)</text>
+<text x="30" y="631.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ UploadImageAsync(file : IFormFile?, folderName : string) : string?</text>
+<text x="30" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ DeleteImageAsync(imageUrl : string?) : void</text>
+<text x="30" y="669.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- DetectImageFormat(stream : Stream) : (string Extension,</text>
+<text x="52" y="688.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">string ContentType)?</text>
+<text x="30" y="707.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- IsFormatMatchingExtension(detectedExt : string, rawExt : string) : bool</text>
+<rect x="20" y="736" width="520" height="265" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="736" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="754.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="280" y="774.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IRentalRulesService</text>
+<text x="30" y="800.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateRentalDays(startDate : DateTime, endDate : DateTime) : int</text>
+<text x="30" y="819.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateTotalAmount(dailyRate : decimal, startDate : DateTime, endDate</text>
+<text x="52" y="838.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: DateTime) : decimal</text>
+<text x="30" y="857.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ HasDateOverlap(requestedStart : DateTime, requestedEnd : DateTime,</text>
+<text x="52" y="876.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">existingStart : DateTime, existingEnd : DateTime) : bool</text>
+<text x="30" y="895.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ IsCarAvailableForRangeAsync(carId : int, startDate : DateTime, endDate</text>
+<text x="52" y="914.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: DateTime, excludeRentalId : int?) : bool</text>
+<text x="30" y="933.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetBookedRangesAsync(carId : int) : IReadOnlyList&lt;(DateTime StartDate,</text>
+<text x="52" y="952.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">DateTime EndDate)&gt;</text>
+<text x="30" y="971.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateRefund(rental : Rental, isCustomerCancellation : bool)</text>
+<text x="52" y="990.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: RefundCalculationResult</text>
+<rect x="20" y="1019" width="520" height="375" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="20" y="1019" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280" y="1040.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RentalRulesService</text>
+<text x="30" y="1069.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- LateCancellationFeeRate : decimal</text>
+<text x="30" y="1088.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- BlockingStatuses : RentalStatus[]</text>
+<text x="30" y="1107.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<line x1="20" y1="1118" x2="540" y2="1118" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30" y="1136.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RentalRulesService(context : AppDbContext)</text>
+<text x="30" y="1155.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateRentalDays(startDate : DateTime, endDate : DateTime) : int</text>
+<text x="30" y="1174.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateTotalAmount(dailyRate : decimal, startDate : DateTime, endDate</text>
+<text x="52" y="1193.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: DateTime) : decimal</text>
+<text x="30" y="1212.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ HasDateOverlap(requestedStart : DateTime, requestedEnd : DateTime,</text>
+<text x="52" y="1231.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">existingStart : DateTime, existingEnd : DateTime) : bool</text>
+<text x="30" y="1250.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ IsCarAvailableForRangeAsync(carId : int, startDate : DateTime, endDate</text>
+<text x="52" y="1269.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: DateTime, excludeRentalId : int?) : bool</text>
+<text x="30" y="1288.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetBookedRangesAsync(carId : int) : IReadOnlyList&lt;(DateTime StartDate,</text>
+<text x="52" y="1307.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">DateTime EndDate)&gt;</text>
+<text x="30" y="1326.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CalculateRefund(rental : Rental, isCustomerCancellation : bool)</text>
+<text x="52" y="1345.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: RefundCalculationResult</text>
+<text x="30" y="1364.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">- BuildApprovedCustomerCancellation(paid : decimal)</text>
+<text x="52" y="1383.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933" text-decoration="underline">: RefundCalculationResult</text>
+<rect x="560" y="20" width="520" height="151" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="20" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="38.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«record»</text>
+<text x="820" y="58.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">RefundCalculationResult</text>
+<text x="570" y="84.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ PaidAmount : decimal</text>
+<text x="570" y="103.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ FeeAmount : decimal</text>
+<text x="570" y="122.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RefundAmount : decimal</text>
+<text x="570" y="141.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ResultingStatus : RentalStatus</text>
+<text x="570" y="160.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ IsLateCancellation : bool</text>
+<rect x="560" y="189" width="520" height="132" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="189" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="207.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="820" y="227.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">ICustomerRentalService</text>
+<text x="570" y="253.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListMyRentalsAsync(userId : string)</text>
+<text x="592" y="272.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IReadOnlyList&lt;RentalRequestResponseDto&gt;</text>
+<text x="570" y="291.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RefuseRentalAsync(userId : string, rentalId : int)</text>
+<text x="592" y="310.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: ServiceResult&lt;RentalRequestResponseDto&gt;</text>
+<rect x="560" y="339" width="520" height="204" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="339" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="360.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">CustomerRentalService</text>
+<text x="570" y="389.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="570" y="408.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _rentalRulesService : IRentalRulesService</text>
+<line x1="560" y1="419" x2="1080" y2="419" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="437.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ CustomerRentalService(context : AppDbContext, rentalRulesService</text>
+<text x="592" y="456.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IRentalRulesService)</text>
+<text x="570" y="475.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ListMyRentalsAsync(userId : string)</text>
+<text x="592" y="494.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IReadOnlyList&lt;RentalRequestResponseDto&gt;</text>
+<text x="570" y="513.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RefuseRentalAsync(userId : string, rentalId : int)</text>
+<text x="592" y="532.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: ServiceResult&lt;RentalRequestResponseDto&gt;</text>
+<rect x="560" y="561" width="520" height="151" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="561" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="579.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="820" y="599.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IAdminRentalService</text>
+<text x="570" y="625.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetAllRentalsAsync(status : string?) : List&lt;AdminRentalDto&gt;</text>
+<text x="570" y="644.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ApproveRentalAsync(id : int) : AdminRentalDto</text>
+<text x="570" y="663.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RejectRentalAsync(id : int, reason : string) : AdminRentalDto</text>
+<text x="570" y="682.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ HandOverKeysAsync(id : int) : AdminRentalDto</text>
+<text x="570" y="701.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RecordReturnAsync(id : int) : AdminRentalDto</text>
+<rect x="560" y="730" width="520" height="261" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="730" width="520" height="32" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="751.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">AdminRentalService</text>
+<text x="570" y="780.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _context : AppDbContext</text>
+<text x="570" y="799.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _rentalRules : IRentalRulesService</text>
+<text x="570" y="818.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- _mapper : AdminRentalMapper</text>
+<line x1="560" y1="829" x2="1080" y2="829" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570" y="847.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AdminRentalService(context : AppDbContext, rentalRules</text>
+<text x="592" y="866.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: IRentalRulesService, mapper : AdminRentalMapper)</text>
+<text x="570" y="885.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetAllRentalsAsync(status : string?) : List&lt;AdminRentalDto&gt;</text>
+<text x="570" y="904.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ ApproveRentalAsync(id : int) : AdminRentalDto</text>
+<text x="570" y="923.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RejectRentalAsync(id : int, reason : string) : AdminRentalDto</text>
+<text x="570" y="942.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ HandOverKeysAsync(id : int) : AdminRentalDto</text>
+<text x="570" y="961.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ RecordReturnAsync(id : int) : AdminRentalDto</text>
+<text x="570" y="980.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">- GetRentalEntityOrThrowAsync(id : int) : Rental</text>
+<rect x="560" y="1009" width="520" height="151" rx="0" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="560" y="1009" width="520" height="46" rx="0" fill="#ddeffa" stroke="#1f2933" stroke-width="1.5"/>
+<text x="820" y="1027.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#1f2933">«interface»</text>
+<text x="820" y="1047.1" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" fill="#1f2933" font-weight="bold">IAdminCarService</text>
+<text x="570" y="1073.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ GetAllAsync() : IReadOnlyList&lt;AdminCarDto&gt;</text>
+<text x="570" y="1092.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ AddAsync(request : AddCarRequestDto) : ServiceResult&lt;AdminCarDto&gt;</text>
+<text x="570" y="1111.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ EditAsync(id : int, request : EditCarRequestDto)</text>
+<text x="592" y="1130.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">: ServiceResult&lt;AdminCarDto&gt;</text>
+<text x="570" y="1149.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" fill="#1f2933">+ DeleteAsync(id : int) : ServiceResult</text>
+</svg>
