@@ -1,7 +1,6 @@
 /* ==========================================================================
    Shared renderers: car card, status pills, avatars, rental drawer.
    Every dynamic value goes through App.esc() before it reaches innerHTML.
-   Keep doing that when real data replaces the mock data.
    ========================================================================== */
 (function() {
         "use strict";
@@ -18,7 +17,7 @@
                 completed: ["Completed", "neutral"],
                 rejected: ["Rejected", "danger"],
                 cancelled: ["Cancelled", "neutral"],
-                refused: ["Cancelled (fee)", "neutral"],
+                refused: ["Cancelled (fee)", "danger"],
             },
             car: {
                 available: ["Available", "ok"],

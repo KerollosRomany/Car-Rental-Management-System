@@ -58,10 +58,9 @@
               <label class="label" for="phone">Phone</label>
               <div class="input-wrap">
                 <i class="ph ph-phone" aria-hidden="true"></i>
-                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0100 000 0000" pattern="[0-9+\s\-]{8,16}" data-msg-pattern="Enter a phone number with 8 to 16 digits." required>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+201000000000" pattern="[0-9+\-]{8,16}" data-msg-pattern="Phone number must be 8-16 characters and contain only digits (0-9), '+', and '-'." required>
               </div>
             </div>
-
             <div class="field">
               <label class="label" for="licenseExpiry">License expiry date</label>
               <input class="input" id="licenseExpiry" name="licenseExpiry" type="date" required data-msg-required="Enter the expiry date shown on your license.">

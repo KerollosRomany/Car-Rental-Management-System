@@ -5,7 +5,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>wayfare_backend</RootNamespace>
-    <UserSecretsId>c219af71-53c0-40b9-a3c8-ca315d350b03</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -24,14 +24,21 @@
     const DB = window.DB;
 
     /* ==========================================================================
-       Real backend (wayfare-backend). Only the endpoints that exist today are
-       connected here:
-         POST /api/Authentication/register      POST /api/Authentication/login
-         GET  /api/Customer/profile             PUT  /api/Customer/profile
-         PUT  /api/Customer/license             PUT  /api/Customer/change-password
-         GET  /api/Admin/profile                PUT  /api/Admin/profile
-       Everything else below still uses the sample data in data.js until its
-       endpoint is built.
+       Real backend (wayfare-backend):
+         POST   /api/Authentication/register      POST    /api/Authentication/login
+         GET    /api/Customer/profile             PUT     /api/Customer/profile
+         PUT    /api/Customer/license             PUT     /api/Customer/change-password
+         GET    /api/Admin/profile                PUT     /api/Admin/profile
+         Get    /api/AdminCar/cars                Post    /api/AdminCar/newcar
+         Put    /api/AdminCar/editcar/{id}        Delete  /api/AdminCar/deletecar/{id}
+         Get    /api/AdminRental?status=pending   Put     /api/AdminRental/approve/{id}
+         Put    /api/AdminRental/reject/{id}      Put     /api/AdminRental/handoverkeys/{id}
+         Put    /api/AdminRental/return/{id}      Post    /api/Rental
+         Get    /api/Rental/{id}                  Get     /api/Rental/myrentals
+         Put    /api/Rental/refuserental/{id}     Get     /api/Payment/payments
+         Get    /api/Car                          Get     /api/Car/{id}
+         Get    /api/Branches                     Put     /api/AdminCustomer/customer/{id}/license
+         Get    /api/AdminCustomer/customer/{id}  Get     /api/AdminCustomer/customers
        ========================================================================== */
     const API_BASE = String(window.WAYFARE_API || "http://localhost:5290").replace(/\/+$/, "");
     const TOKEN_KEY = "authToken";
@@ -119,9 +126,11 @@
     // UserProfileDto -> the fields the customer pages read on DB.me
     function applyCustomerProfile(p) {
         Object.assign(DB.me, {
+            id: p.customerId || DB.me.id,
             name: p.fullName || DB.me.name,
             email: p.email || "",
             phone: p.phone || "",
+            rentalsTaken: Number(p.rentalsTaken ?? 0),
             licenseExpiry: dateOnly(p.licenseExpiry),
             licenseVerified: p.licenseState === "verified",
             licensePhoto: p.licenseImageUrl || "",
@@ -129,7 +138,6 @@
         });
         return DB.me;
     }
-
     // AdminProfileDto -> DB.staff
     function applyStaffProfile(p) {
         Object.assign(DB.staff, { id: p.adminId, name: p.fullName || DB.staff.name, email: p.email || "", phone: p.phone || "" });
@@ -354,7 +362,7 @@
 
         // GET /api/branches
         async getLocations() {
-            const list = await request("GET", "/api/branches", { auth: false });
+            const list = await request("GET", "/api/Branches", { auth: false });
             return Array.isArray(list) ? list : [];
         },
 
@@ -370,7 +378,7 @@
 
         // GET /api/admin/cars   (staff only: every car, whatever its status)
         async getFleet() {
-            const list = await request("GET", "/api/admin/cars");
+            const list = await request("GET", "/api/AdminCar/cars");
             return Array.isArray(list) ? list.map(normalizeAdminCar) : [];
         },
 
@@ -391,35 +399,19 @@
         async saveCar(data) {
             const form = carFormData(data);
             const saved = data.id ?
-                await request("PUT", `/api/admin/editcar/${data.id}`, { form }) :
-                await request("POST", "/api/admin/newcar", { form });
+                await request("PUT", `/api/AdminCar/editcar/${data.id}`, { form }) :
+                await request("POST", "/api/AdminCar/newcar", { form });
             return normalizeAdminCar(saved);
         },
 
         // DELETE /api/admin/deletecar/:id   (staff only). A car with rental history answers 409.
         async deleteCar(id) {
-            await request("DELETE", `/api/admin/deletecar/${id}`);
+            await request("DELETE", `/api/AdminCar/deletecar/${id}`);
             return true;
         },
 
         /* ----- Rentals ----- */
-        // GET /api/AdminRental?status=pending (staff)
-        async getRentals({ customerId, status } = {}) {
-            if (isAdminPage()) {
-                const qs = status && !Array.isArray(status) ? `?status=${encodeURIComponent(status)}` : "";
-                const list = await request("GET", `/api/AdminRental${qs}`, { auth: true });
-                const normalized = Array.isArray(list) ? list.map(normalizeAdminRental) : [];
-                // Keep DB.rentals synced so the sidebar pending badge stays accurate
-                if (!status) DB.rentals = normalized;
-                return Array.isArray(status) ? normalized.filter((r) => status.includes(r.status)) : normalized;
-            }
-        },
-                async cancelRental(id) {
-            const rentalId = Number(String(id).replace(/\D/g, "")); // "RNT-00005" -> 5
-            // Approved bookings only: the server keeps 10% and refunds 90%
-            return await request("PUT", `/api/customer/refuserental/${rentalId}`);
-        },
-        // POST /api/rentalrequests   body: { carId, pickupDate, returnDate, branchId }
+        // POST /api/Rental   body: { carId, pickupDate, returnDate, branchId }
         async createRental(input) {
             const carId = input.carId;
             const pickupDate = input.pickupDate;
@@ -435,7 +427,7 @@
                 payload.branchId = Number(branchId);
             }
 
-            const created = await request("POST", "/api/rentalrequest", { json: payload, auth: true });
+            const created = await request("POST", "/api/Rental", { json: payload, auth: true });
             const pickup = dateOnly(created.startDate ? created.startDate : created.pickupDate) || pickupDate;
             const ret = dateOnly(created.endDate ? created.endDate : created.returnDate) || returnDate;
             const days = created.days ? created.days : daysBetween(pickup, ret);
@@ -461,7 +453,7 @@
 
         async getRentals({ customerId, status } = {}) {
             // My rentals: real data. The token tells the server who the customer is.
-            const rows = await request("GET", "/api/customer/rentals");
+            const rows = await request("GET", "/api/Rental/myrentals");
             const rentals = await Promise.all(rows.map(async(r) => ({
                 id: r.reference,
                 pickupDate: r.startDate,
@@ -485,13 +477,13 @@
         // Shown in the cancel dialog before the customer confirms.
         cancelQuote,
 
-        // pending:  PUT /api/customer/cancelrental/:id   (full refund)
-        // approved: PUT /api/customer/refuserental/:id   (10% kept, 90% refunded)
+        // pending:  PUT /api/Rental/refuserental/:id   (full refund)
+        // approved: PUT /api/Rental/refuserental/:id   (10% kept, 90% refunded)
         // Customers can only cancel their own rentals.
         async cancelRental(id) {
             const rentalId = Number(String(id).replace(/\D/g, "")); // "RNT-00005" -> 5
             // Approved bookings only: the server keeps 10% and refunds 90%
-            return await request("PUT", `/api/customer/refuserental/${rentalId}`);
+            return await request("PUT", `/api/Rental/refuserental/${rentalId}`);
         },
 
         // GET /api/AdminRental?status=pending (staff)
@@ -610,7 +602,7 @@
                 if (page === "profile") throw e;
             }
         },
-        /* ----- Profile (real backend) ----- */
+        /* ----- Profile ----- */
 
         // PUT /api/Customer/profile   body: { fullName, email, phone }
         async updateProfile(data) {
@@ -668,8 +660,8 @@
             // 1. 30-day revenue from real payments
             const since = DB.helpers.day(-30);
             const recentPayments = payments.filter((p) => {
-                const paidDate = dateOnly(p.paidAt || p.createdAt || p.date);
-                const net = Number(p.paidAmount || 0) - Number(p.refundedAmount || 0);
+                const paidDate = dateOnly(p.paidAt);
+                const net = Number(p.paid || 0) - Number(p.refunded || 0);
                 return (!paidDate || paidDate >= since) && net > 0;
             });
 
@@ -710,6 +702,11 @@
                 },
                 monthly,
                 byCategory,
+                revenue: {
+                    amount: round2(recentPayments.reduce((sum, p) => sum + (Number(p.paid || 0) - Number(p.refunded || 0)), 0)),
+                    count: recentPayments.length,
+                    days: 30,
+                },
             };
         },
 

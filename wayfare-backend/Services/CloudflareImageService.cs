@@ -32,7 +32,7 @@ namespace wayfare_backend.Services
                 ForcePathStyle = true
             };
 
-            _s3Client = new AmazonS3Client(r2Config["AccessKey"], r2Config["SecretKey"], s3Config);
+            _s3Client = new AmazonS3Client(r2Config["AccessKeyId"], r2Config["SecretAccessKey"], s3Config);
         }
 
         public async Task<string?> UploadImageAsync(IFormFile? file, string folderName)
