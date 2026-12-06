@@ -66,6 +66,11 @@ namespace wayfare_backend.Controllers
                 return BadRequest(new { message = "Branch cannot be changed from the car's assigned branch." });
             }
 
+            // The overlap check and the insert must run as one step per car,
+            // or simultaneous requests all pass the check. Returning early rolls back.
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            await LockCarForBookingAsync(car.Id);
+
             var isAvailable = await _rentalRulesService.IsCarAvailableForRangeAsync(
                 car.Id,
                 dto.PickupDate,
@@ -101,6 +106,7 @@ namespace wayfare_backend.Controllers
             };
             _context.Rentals.Add(rental);
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             rental.Car = car;
             rental.Branch = branch;
@@ -109,6 +115,17 @@ namespace wayfare_backend.Controllers
                 nameof(GetRentalRequestById),
                 new { id = rental.Id },
                 rental.ToRequestResponseDto(_rentalRulesService));
+        }
+
+        // SQL Server application lock, released when the current transaction ends.
+        private Task LockCarForBookingAsync(int carId)
+        {
+            var resource = $"booking-car-{carId}";
+            return _context.Database.ExecuteSqlInterpolatedAsync($@"
+                DECLARE @result int;
+                EXEC @result = sp_getapplock @Resource = {resource}, @LockMode = 'Exclusive',
+                    @LockOwner = 'Transaction', @LockTimeout = 10000;
+                IF @result < 0 THROW 50000, 'Could not lock the car for booking.', 1;");
         }
 
         //Get /api/Rental/{id}

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using wayfare_backend.Dtos.AdminRentalDtos;
 using wayfare_backend.Enums.CarEnums;
 using wayfare_backend.Enums.RentalEnums;
+using wayfare_backend.Enums.UserEnums;
 using wayfare_backend.Mappers;
 using wayfare_backend.Models;
 using wayfare_backend.Services.Interfaces;
@@ -101,6 +102,10 @@ namespace wayfare_backend.Services
                 throw new InvalidOperationException("Cannot hand over keys while the car is in maintenance.");
             if(rental.StartDate > DateTime.UtcNow)
                 throw new InvalidOperationException("Can't hand over keys before the start date of the requested rental.");
+            if (rental.Customer.LicenseState != UserLicense.Verified)
+                throw new InvalidOperationException("Verify the customer's driving license before handing over the keys.");
+            if (rental.Customer.LicenseExp.Date < rental.EndDate.Date)
+                throw new InvalidOperationException("The customer's driving license expires before the return date.");
 
             rental.RentalStatus = RentalStatus.Active;
             rental.StartDate = DateTime.UtcNow;
